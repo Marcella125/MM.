@@ -11,7 +11,7 @@ import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
 import { assetPath } from "@/src/lib/paths";
 import styles from "./ProjectExperience.module.css";
 
-type ProjectKey = "femi" | "rong-xing" | "rushd";
+type ProjectKey = "femi";
 
 const projects = {
   femi: {
@@ -35,46 +35,7 @@ const projects = {
       { src: "/assets/Projects/FEMI/bloom.png", label: "BLOOM AI", alt: "Femi Bloom AI assistant page with suggested health questions", width: 1627, height: 907 },
       { src: "/assets/Projects/FEMI/blood%20test%20img.png", label: "BLOOD TESTS", alt: "Femi blood test upload and comparison page", width: 1627, height: 907 },
     ],
-    statement: ["FEMI", "CARE WITH", "CLARITY."], next: "RONG XING", nextHref: "/projects/rong-xing",
-  },
-  "rong-xing": {
-    index: "01", title: "RONG XING", category: "CORPORATE WEBSITE", subtitle: "Trading and Business Website",
-    color: "#1c2f4c", wash: "#d4ae69", base: "#ffffff", highlight: "#d4ae69", heroBackground: "#1c2f4c", heroForeground: "#ffffff", heroHighlight: "#d4ae69", principleBackground: "#1c2f4c", intro: ["BUSINESS", "WITHOUT", "BORDERS."],
-    description: "A responsive company website presenting Guangzhou Rongxing's services, global reach, gallery, and contact information.",
-    facets: ["GLOBAL TRADE", "MOTION", "RESPONSIVE"],
-    contributions: [
-      { title: "Company website", detail: "Built sections for services, global reach, company information, and contact." },
-      { title: "Interactive gallery", detail: "Built an image gallery with a keyboard and touch-friendly lightbox." },
-      { title: "Responsive motion", detail: "Added scroll animation and layouts that adapt across screen sizes." },
-    ],
-    principle: ["CLEAR", "ACROSS", "BORDERS."], principleNote: "A business story should remain easy to explore on every screen.",
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion"],
-    gallery: [
-      { src: "/assets/Projects/RONG%20XING/home.png", label: "HOME / GLOBAL TRADE", alt: "Rong Xing website hero showing global shipping and trade", width: 1917, height: 902 },
-      { src: "/assets/Projects/RONG%20XING/goal.png", label: "GLOBAL REACH", alt: "Rong Xing global reach section with a world map", width: 1911, height: 811 },
-      { src: "/assets/Projects/RONG%20XING/text.png", label: "OUR PROMISE", alt: "Rong Xing promise section about finding business solutions", width: 1912, height: 822 },
-    ],
-    statement: ["RONG XING", "A WORLD IN", "MOTION."], next: "RUSHD", nextHref: "/projects/rushd",
-  },
-  rushd: {
-    index: "02", title: "RUSHD", category: "RESEARCH & POLICY WEBSITE", subtitle: "Exploring technology, ethics, and Islamic thought",
-    color: "#081713", wash: "#53d8d0", base: "#ffffff", highlight: "#53d8d0", heroBackground: "#081713", heroForeground: "#ffffff", heroHighlight: "#53d8d0", principleBackground: "#081713", intro: ["WHERE", "ETHICS MEETS", "INNOVATION."],
-    description: "Rushd Center brings interdisciplinary research and policy into public view, examining emerging technologies through Islamic ethical thought and contemporary expertise.",
-    facets: ["RESEARCH", "ETHICS", "TECHNOLOGY"],
-    contributions: [
-      { title: "Interactive development", detail: "Creating a visual entry point to the center's research and ideas." },
-      { title: "Bilingual experience", detail: "Supporting the site's English and Arabic content." },
-      { title: "RTL support", detail: "Making the Arabic experience natural to read and navigate." },
-      { title: "Three.js interactions", detail: "Adding motion and depth to the landing experience." },
-    ],
-    principle: ["INNOVATION", "WITH", "RESPONSIBILITY."], principleNote: "Research on emerging technology should remain grounded in human dignity and the common good.",
-    tech: ["Next.js", "React", "Framer Motion", "Lucide React"],
-    gallery: [
-      { src: "/assets/Projects/RUSHD/home.png", label: "INTERACTIVE LANDING", alt: "Rushd Center landing page with teal interactive waves", width: 1912, height: 912 },
-      { src: "/assets/Projects/RUSHD/home%202.png", label: "VISION & VALUES", alt: "Rushd Center page reading Guiding Innovation with Islamic Values", width: 1917, height: 911 },
-      { src: "/assets/Projects/RUSHD/image.png", label: "CONTENT DASHBOARD", alt: "Rushd CMS dashboard overview with research, media, and editorial tools", width: 1917, height: 911 },
-    ],
-    statement: ["RUSHD", "ETHICS FOR", "WHAT'S NEXT."], next: "KIRA", nextHref: "/projects/kira",
+    statement: ["FEMI", "CARE WITH", "CLARITY."], next: "KIRA", nextHref: "/projects/kira",
   },
 } satisfies Record<ProjectKey, {
   index: string; title: string; category: string; subtitle: string; color: string; wash: string; base: string; highlight: string; heroBackground: string; heroForeground: string; heroHighlight: string; principleBackground: string;
@@ -91,11 +52,6 @@ function Marker({ number, label, title }: { number: string; label: string; title
 
 export default function ProjectExperience({ project }: { project: ProjectKey }) {
   const data = projects[project];
-  const liveSiteUrl = project === "rong-xing"
-    ? "https://guanzhouronxing.com/"
-    : project === "rushd"
-      ? "https://rushd.center/"
-      : null;
   const reduced = useHydratedReducedMotion();
   const [activeContribution, setActiveContribution] = useState<number | null>(null);
   const [activeShot, setActiveShot] = useState(0);
@@ -153,7 +109,6 @@ export default function ProjectExperience({ project }: { project: ProjectKey }) 
       <div className={styles.showcaseHeading}>
         <div className={styles.showcaseTitle}>
           <h2 id="showcase-title">A LOOK <em>INSIDE.</em></h2>
-          {liveSiteUrl && <a className={styles.liveLink} href={liveSiteUrl} target="_blank" rel="noopener noreferrer">VISIT LIVE SITE <ArrowRight size={17} /></a>}
         </div>
         <div className={styles.showcaseControls}>
           <span>0{activeShot + 1} / 0{data.gallery.length}</span>
@@ -191,7 +146,6 @@ export default function ProjectExperience({ project }: { project: ProjectKey }) 
       <h2 id="tech-title">THE<br /><em>TOOLS.</em></h2>
       <div className={styles.techContent}>
         <div className={styles.techList}>{data.tech.map((name, index) => <div key={name}><span>0{index + 1}</span><strong>{name}</strong><ArrowRight size={18} /></div>)}</div>
-        {liveSiteUrl && <a className={styles.liveLink} href={liveSiteUrl} target="_blank" rel="noopener noreferrer">VISIT LIVE SITE <ArrowRight size={17} /></a>}
       </div>
     </section>
 

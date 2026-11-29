@@ -7,23 +7,27 @@ import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
 import Link from "next/link";
 import styles from "./PortfolioSections.module.css";
 
-type Project = {
+type ProjectDetails = {
   index: string;
   slug: string;
   title: string;
   type: string;
   copy: string;
   tags: readonly string[];
-  exploreHref: string;
-  website?: string;
 };
 
+type Project = ProjectDetails & (
+  | { descriptionHref: string; website?: never }
+  | { descriptionHref?: never; website: string }
+);
+
 const projects: readonly Project[] = [
-  { index: "01", slug: "rong-xing", title: "Rong Xing", type: "Corporate website", copy: "Trading and business website", tags: ["Web", "Frontend", "Responsive"], exploreHref: "/projects/rong-xing", website: "https://guanzhouronxing.com/" },
-  { index: "02", slug: "rushd", title: "Rushd", type: "Research & policy", copy: "Islamic ethics & technology", tags: ["Bilingual", "Interactive", "RTL"], exploreHref: "/projects/rushd", website: "https://rushd.center/" },
-  { index: "03", slug: "kira", title: "Kira", type: "AI product", copy: "AI Knowledge Assistant", tags: ["AI", "Azure", "Full Stack"], exploreHref: "/projects/kira" },
-  { index: "04", slug: "femi", title: "Femi", type: "Health technology", copy: "AI-Powered Health Platform", tags: ["Health Tech", "AI", "Full Stack"], exploreHref: "/projects/femi" },
-  { index: "05", slug: "veltro", title: "Veltro", type: "Web experience", copy: "Interactive responsive website", tags: ["Web", "Interactive", "Responsive"], exploreHref: "https://marcella125.github.io/VELTRO/", website: "https://marcella125.github.io/VELTRO/" },
+  { index: "01", slug: "rong-xing", title: "Rong Xing", type: "Corporate website", copy: "Trading and business website", tags: ["Web", "Frontend", "Responsive"], website: "https://guanzhouronxing.com/" },
+  { index: "02", slug: "rushd", title: "Rushd", type: "Research & policy", copy: "Islamic ethics & technology", tags: ["Bilingual", "Interactive", "RTL"], website: "https://rushd.center/" },
+  { index: "03", slug: "kira", title: "Kira", type: "AI product", copy: "AI Knowledge Assistant", tags: ["AI", "Azure", "Full Stack"], descriptionHref: "/projects/kira" },
+  { index: "04", slug: "femi", title: "Femi", type: "Health technology", copy: "AI-Powered Health Platform", tags: ["Health Tech", "AI", "Full Stack"], descriptionHref: "/projects/femi" },
+  { index: "05", slug: "veltro", title: "Veltro", type: "Showroom & store", copy: "Car showroom and clothing store", tags: ["Automotive", "Fashion", "Responsive"], website: "https://marcella125.github.io/VELTRO/" },
+  { index: "06", slug: "drip", title: "Drip", type: "Coffee shop", copy: "Modern coffee shop website", tags: ["Coffee", "Web", "Responsive"], website: "https://marcella125.github.io/DRIP./" },
 ] as const;
 
 function ProjectCard({ project, index }: {
@@ -31,7 +35,6 @@ function ProjectCard({ project, index }: {
   index: number;
 }) {
   const reducedMotion = useHydratedReducedMotion();
-  const externalExplore = project.exploreHref.startsWith("http");
 
   return (
     <div className={styles.projectReveal}>
@@ -55,16 +58,11 @@ function ProjectCard({ project, index }: {
             {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
           </div>
           <div className={styles.projectActions}>
-            {!project.website && (externalExplore ? (
-              <a className={styles.projectCta} href={project.exploreHref} target="_blank" rel="noopener noreferrer">
-                Explore project <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <Link className={styles.projectCta} href={project.exploreHref}>
+            {project.descriptionHref ? (
+              <Link className={styles.projectCta} href={project.descriptionHref}>
                 Explore project <span aria-hidden="true">↗</span>
               </Link>
-            ))}
-            {project.website && (
+            ) : (
               <a className={`${styles.projectCta} ${styles.websiteCta}`} href={project.website} target="_blank" rel="noopener noreferrer">
                 Go to website <span aria-hidden="true">↗</span>
               </a>
