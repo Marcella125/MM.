@@ -81,8 +81,6 @@ export default function ProjectExperience({ project }: { project: ProjectKey }) 
     "--project-principle-background": data.principleBackground,
     "--blue": data.color,
     "--blue-deep": data.color,
-    "--logo-dot-display": "block",
-    "--logo-dot-color": project === "femi" ? data.color : data.highlight,
     "--footer-accent": "#ffffff",
     "--footer-background": data.principleBackground,
     "--footer-highlight": data.highlight,

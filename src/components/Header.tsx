@@ -1,13 +1,11 @@
 "use client";
 
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   Code2,
-  Gamepad2,
   Menu,
   Music,
   Send,
@@ -24,8 +22,7 @@ const navItems = [
   { label: "HOME", index: "01", href: "#work", Icon: Code2 },
   { label: "ABOUT", index: "02", href: "#about", Icon: Sparkle },
   { label: "PROJECTS", index: "03", href: "#projects", Icon: Music },
-  { label: "ARCADE", index: "04", href: "#arcade", Icon: Gamepad2 },
-  { label: "CONTACT", index: "05", href: "#contact", Icon: Send },
+  { label: "CONTACT", index: "04", href: "#contact", Icon: Send },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -86,13 +83,6 @@ export default function Header() {
   function handleNavLinkClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
     setIsMenuOpen(false);
 
-    if (href === "#arcade" && isHome) {
-      event.preventDefault();
-      window.history.replaceState(null, "", window.location.pathname + window.location.search);
-      window.dispatchEvent(new Event("portfolio:open-arcade"));
-      return;
-    }
-
     if (!isHome || href === "#work" || window.matchMedia("(min-width: 1101px)").matches) {
       return;
     }
@@ -136,13 +126,10 @@ export default function Header() {
         aria-label="Back to top"
         onClick={handleTopLinkClick}
       >
-        <Image
+        <span
           className="logo-image"
-          src={assetPath("/assets/MM. logo.png")}
-          alt="MM."
-          width={180}
-          height={70}
-          priority
+          aria-hidden="true"
+          style={{ maskImage: `url("${assetPath("/assets/MM. logo.png")}")` }}
         />
       </Link>
 
@@ -152,7 +139,7 @@ export default function Header() {
       >
         {navItems.map(({ label, index, href, Icon }) => (
           <MotionLink
-            className={`nav-link${href === "#arcade" ? " nav-link-arcade" : ""}`}
+            className="nav-link"
             href={isHome ? href : `/${href}`}
             key={`${label}-${index}`}
             initial="rest"

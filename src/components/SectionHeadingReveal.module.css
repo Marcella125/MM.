@@ -3,3 +3,28 @@
   padding-bottom: 0.12em;
   margin-bottom: -0.12em;
 }
+
+.heading {
+  margin: 0;
+  color: var(--heading-navy);
+  font-family: var(--font-ui), Arial, sans-serif;
+  font-size: var(--editorial-heading-size);
+  font-weight: 700;
+  line-height: .96;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+}
+
+.heading > span:last-child {
+  display: inline-block;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .heading > span:last-child {
+    transition: transform 360ms cubic-bezier(.22, 1, .36, 1), text-shadow 360ms ease;
+  }
+  .heading:hover > span:last-child {
+    transform: translateY(-.035em) rotate(-1deg);
+    text-shadow: .05em .05em 0 #d7f50c;
+  }
+}

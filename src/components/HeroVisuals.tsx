@@ -173,7 +173,7 @@ function VisualAsset({
               transition={
                 prefersReducedMotion || !entranceComplete || !idle
                   ? undefined
-                  : { duration, repeat: Infinity, ease: "easeInOut" }
+                  : { duration, delay, repeat: Infinity, ease: "easeInOut" }
               }
             >
               <Image
@@ -207,7 +207,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
         duration={7.2}
         entryRotate={-3}
         scrollDepth={26}
-        idle={{ y: [0, -4, 0], rotate: [0, 0.35, 0] }}
+        idle={{ y: [0, -12, 0], rotate: [0, 0.6, 0] }}
         parallax={{ x: 5, y: 4 }}
         {...sharedMotion}
       />
@@ -220,6 +220,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
         duration={5.5}
         entryRotate={-7}
         scrollDepth={11}
+        idle={{ y: [0, 7, 0], rotate: [0, -1.2, 0] }}
         parallax={{ x: 6, y: 4 }}
         {...sharedMotion}
       />
@@ -232,7 +233,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
         duration={6.4}
         entryRotate={6}
         scrollDepth={17}
-        idle={{ y: [0, -3, 0], rotate: [-0.5, 0.5, -0.5] }}
+        idle={{ y: [0, -7, 0], rotate: [0, 1.5, 0] }}
         parallax={{ x: 7, y: 5 }}
         {...sharedMotion}
       />
@@ -245,6 +246,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
         duration={5.2}
         entryRotate={-6}
         scrollDepth={13}
+        idle={{ y: [0, 8, 0], rotate: [0, 1, 0] }}
         parallax={{ x: 6, y: 5 }}
         {...sharedMotion}
       />
@@ -257,6 +259,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
         duration={5}
         entryRotate={8}
         scrollDepth={7}
+        idle={{ y: [0, -6, 0], rotate: [0, -2, 0] }}
         parallax={{ x: 0, y: 0 }}
         {...sharedMotion}
       />
@@ -266,10 +269,10 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
         width={180}
         height={180}
         delay={0.69}
-        duration={7.8}
+        duration={5.9}
         entryRotate={-8}
         scrollDepth={12}
-        idle={{ y: [0, -3, 0], rotate: [-0.5, 0.5, -0.5] }}
+        idle={{ y: [0, -9, 0], rotate: [0, 1.8, 0] }}
         parallax={{ x: 5, y: 4 }}
         {...sharedMotion}
       />

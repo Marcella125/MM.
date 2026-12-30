@@ -287,7 +287,7 @@
 @media (prefers-reduced-motion: reduce) { .page *, .page *::before,.page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
 /* Match the other project pages' dark hero and idea panels, with Kira's blue and pink palette. */
-.page { --kira-accent: #ff4fb8; --footer-accent: #fff; --footer-background: var(--blue); --footer-highlight: var(--kira-accent); --logo-dot-display: block; --logo-dot-color: var(--blue); background: #fff; color: var(--blue); }
+.page { --kira-accent: #ff4fb8; --footer-accent: #fff; --footer-background: var(--blue); --footer-highlight: var(--kira-accent); background: #fff; color: var(--blue); }
 .page :global(.site-header) { background: #fff; }
 .hero { background: var(--blue); color: #fff; }
 .heroGrid { background-image: linear-gradient(#ffffff30 1px,transparent 1px),linear-gradient(90deg,#ffffff30 1px,transparent 1px); }

@@ -57,8 +57,8 @@ export default function ProjectStrip() {
       >
         <motion.div
           className="ticket-float"
-          animate={prefersReducedMotion ? undefined : { y: [0, -6, 0], rotate: [-1, 1, -1] }}
-          transition={prefersReducedMotion ? undefined : { duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
+          animate={prefersReducedMotion ? undefined : { y: [0, -8, 0], rotate: [-1, 1, -1] }}
+          transition={prefersReducedMotion ? undefined : { duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
           whileHover={prefersReducedMotion ? undefined : { y: -5, rotate: 1 }}
         >
           <Image

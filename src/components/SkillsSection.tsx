@@ -1,206 +1,109 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { useRef, useState, type PointerEvent } from "react";
-import { FaCss3Alt } from "react-icons/fa6";
-import {
-  SiExpress,
-  SiFastapi,
-  SiFramer,
-  SiGit,
-  SiGooglegemini,
-  SiGsap,
-  SiHtml5,
-  SiJavascript,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiPostgresql,
-  SiPython,
-  SiReact,
-  SiShopify,
-  SiTailwindcss,
-  SiTypescript,
-  SiVite,
-} from "react-icons/si";
-import { VscAzure } from "react-icons/vsc";
-import AzureAISearchIcon from "./icons/AzureAISearchIcon";
-import AzureOpenAIIcon from "./icons/AzureOpenAIIcon";
-import SectionLabel from "./SectionLabel";
+import { motion } from "framer-motion";
+import { Montserrat } from "next/font/google";
+import type { CSSProperties } from "react";
 import SectionHeadingReveal from "./SectionHeadingReveal";
+import SectionLabel from "./SectionLabel";
 import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
 import styles from "./SkillsSection.module.css";
 
-const skillGroups = [
-  {
-    number: "01",
-    title: "Frontend",
-    description: "Interfaces that feel clear, responsive, and considered.",
-    skills: [
-      { name: "HTML", Icon: SiHtml5, color: "#e34f26" },
-      { name: "CSS", Icon: FaCss3Alt, color: "#1572b6" },
-      { name: "JavaScript", Icon: SiJavascript, color: "#d6ab00" },
-      { name: "React", Icon: SiReact, color: "#149eca" },
-      { name: "Next.js", Icon: SiNextdotjs, color: "#111111" },
-      { name: "TypeScript", Icon: SiTypescript, color: "#3178c6" },
-      { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#06b6d4" },
-    ],
-  },
-  {
-    number: "02",
-    title: "Backend",
-    description: "The services and data behind the experience.",
-    skills: [
-      { name: "Node.js", Icon: SiNodedotjs, color: "#5fa04e" },
-      { name: "Express", Icon: SiExpress, color: "#111111" },
-      { name: "Python", Icon: SiPython, color: "#3776ab" },
-      { name: "FastAPI", Icon: SiFastapi, color: "#009688" },
-      { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169e1" },
-    ],
-  },
-  {
-    number: "03",
-    title: "Cloud & AI",
-    description: "Useful intelligence, connected to real products.",
-    skills: [
-      { name: "Azure", Icon: VscAzure, color: "#0078d4" },
-      { name: "Azure OpenAI", Icon: AzureOpenAIIcon, color: "#0078d4" },
-      { name: "Azure AI Search", Icon: AzureAISearchIcon, color: "#0078d4" },
-      { name: "Google Gemini", Icon: SiGooglegemini, color: "#8867d8" },
-    ],
-  },
-  {
-    number: "04",
-    title: "Motion & tools",
-    description: "Details that make digital work feel alive.",
-    skills: [
-      { name: "Framer Motion", Icon: SiFramer, color: "#171717" },
-      { name: "GSAP", Icon: SiGsap, color: "#0b8f3b" },
-      { name: "Vite", Icon: SiVite, color: "#8163e8" },
-      { name: "Git", Icon: SiGit, color: "#f05032" },
-      { name: "Shopify", Icon: SiShopify, color: "#7ab55c" },
-    ],
-  },
-] as const;
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-skills" });
 
-const ease = [0.22, 1, 0.36, 1] as const;
+type Skill = {
+  name: string;
+  look: "solid" | "highlight" | "sticker" | "pill" | "light";
+  size: number;
+  angle: number;
+};
 
-function SkillCard({
-  group,
-  index,
-  progress,
-  active,
-  quiet,
-  reducedMotion,
-}: {
-  group: (typeof skillGroups)[number];
-  index: number;
-  progress: MotionValue<number>;
-  active: boolean;
-  quiet: boolean;
-  reducedMotion: boolean;
-}) {
-  const drift = useTransform(progress, [0, 1], index % 2 === 0 ? [-7, 7] : [7, -7]);
+// Each line is composed independently on wide screens. Phones reflow the same words.
+const lines: Skill[][] = [
+  [
+    { name: "React", look: "solid", size: 6.5, angle: -5 },
+    { name: "Azure OpenAI", look: "pill", size: 2.1, angle: 3 },
+    { name: "Git", look: "light", size: 3.3, angle: -3 },
+    { name: "Python", look: "highlight", size: 5.7, angle: 4 },
+    { name: "Tailwind CSS", look: "solid", size: 2.65, angle: -4 },
+  ],
+  [
+    { name: "Wiki.js", look: "pill", size: 1.9, angle: 4 },
+    { name: "Next.js", look: "sticker", size: 4.7, angle: -2 },
+    { name: "CSS", look: "solid", size: 4.4, angle: 6 },
+    { name: "GitHub Actions", look: "light", size: 2.2, angle: -4 },
+    { name: "Express", look: "solid", size: 3.6, angle: 2 },
+    { name: "Vite", look: "pill", size: 2.3, angle: -5 },
+  ],
+  [
+    { name: "TypeScript", look: "solid", size: 5, angle: 2 },
+    { name: "Node.js", look: "light", size: 3.2, angle: -5 },
+    { name: "Azure AI Search", look: "pill", size: 1.9, angle: 3 },
+    { name: "GSAP", look: "sticker", size: 5, angle: -4 },
+    { name: "Markdown", look: "light", size: 2.5, angle: 4 },
+  ],
+  [
+    { name: "Shopify", look: "light", size: 3.3, angle: -5 },
+    { name: "HTML", look: "highlight", size: 5.1, angle: 4 },
+    { name: "FastAPI", look: "solid", size: 3.5, angle: -3 },
+    { name: "Google Gemini", look: "pill", size: 2, angle: -5 },
+    { name: "JavaScript", look: "solid", size: 5.25, angle: 3 },
+  ],
+  [
+    { name: "Azure Blob Storage", look: "pill", size: 1.8, angle: -3 },
+    { name: "GitHub Pages", look: "light", size: 2.2, angle: 5 },
+    { name: "Three.js", look: "solid", size: 5.1, angle: -4 },
+    { name: "PostgreSQL", look: "light", size: 2.7, angle: 2 },
+    { name: "npm", look: "pill", size: 2, angle: -6 },
+    { name: "Azure", look: "highlight", size: 4.3, angle: 4 },
+  ],
+  [
+    { name: "Framer Motion", look: "sticker", size: 4.1, angle: -3 },
+    { name: "ESLint", look: "solid", size: 2.75, angle: 5 },
+    { name: "Azure AI Foundry", look: "light", size: 2.65, angle: -3 },
+    { name: "PostCSS", look: "pill", size: 2.1, angle: 4 },
+    { name: "Azure App Service", look: "solid", size: 2.5, angle: -3 },
+  ],
+];
 
-  function moveSkill(event: PointerEvent<HTMLLIElement>) {
-    if (reducedMotion || event.pointerType !== "mouse") return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 8;
-    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 6;
-    event.currentTarget.style.setProperty("--magnet-x", `${x}px`);
-    event.currentTarget.style.setProperty("--magnet-y", `${y}px`);
-  }
+const spring = { type: "spring", stiffness: 340, damping: 25 } as const;
 
+function Word({ skill, reduced }: { skill: Skill; reduced: boolean }) {
   return (
-    <motion.article
-      className={styles.card}
-      data-active={active}
-      data-quiet={quiet}
-      initial={reducedMotion ? false : "hidden"}
-      whileInView="visible"
-      viewport={{ once: false, amount: 0.28 }}
-      variants={reducedMotion ? {
-        hidden: { opacity: 1, y: 0 },
-        visible: { opacity: 1, y: 0 },
-      } : {
-        hidden: { opacity: 0, y: 28 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.52, delay: index * 0.065, ease, delayChildren: 0.12, staggerChildren: 0.035 } },
-      }}
+    <motion.span
+      className={styles.word}
+      style={{ "--size": skill.size, "--angle": skill.angle + "deg" } as CSSProperties}
+      variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0 } }}
+      transition={reduced ? { duration: 0 } : spring}
     >
-      <div className={styles.cardTop}>
-        <motion.span animate={active && !reducedMotion ? { x: 5 } : { x: 0 }} transition={{ type: "spring", stiffness: 350, damping: 24 }}>{group.number}</motion.span>
-        <span className={styles.activeMark} aria-hidden="true" />
-      </div>
-      <div className={styles.cardBody}>
-        <h3>{group.title}</h3>
-        <p>{group.description}</p>
-        <motion.ul aria-label={`${group.title} skills`} style={{ x: reducedMotion ? 0 : drift }}>
-          {group.skills.map(({ name, Icon, color }) => (
-            <motion.li
-              key={name}
-              variants={reducedMotion ? {
-                hidden: { opacity: 1, y: 0 },
-                visible: { opacity: 1, y: 0 },
-              } : {
-                hidden: { opacity: 0, y: 10 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease } },
-              }}
-              onPointerMove={moveSkill}
-              onPointerLeave={(event) => {
-                event.currentTarget.style.setProperty("--magnet-x", "0px");
-                event.currentTarget.style.setProperty("--magnet-y", "0px");
-              }}
-            >
-              <span className={styles.skillSurface}>
-                <Icon aria-hidden="true" style={{ color }} />
-                <span>{name}</span>
-              </span>
-            </motion.li>
-          ))}
-        </motion.ul>
-      </div>
-    </motion.article>
+      <span className={styles[skill.look]}>{skill.name}</span>
+    </motion.span>
   );
 }
 
 export default function SkillsSection() {
-  const reducedMotion = Boolean(useHydratedReducedMotion());
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const [scrollActive, setScrollActive] = useState(0);
-  const activeIndex = scrollActive;
-
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    const next = Math.min(skillGroups.length - 1, Math.max(0, Math.floor(value * skillGroups.length)));
-    setScrollActive((current) => current === next ? current : next);
-  });
+  const reduced = Boolean(useHydratedReducedMotion());
 
   return (
-    <section className={styles.section} id="skills" aria-labelledby="skills-heading" ref={sectionRef}>
-      <div className={styles.inner}>
-        <header className={styles.heading}>
-          <div>
-            <SectionLabel>What I use</SectionLabel>
-            <SectionHeadingReveal id="skills-heading">
-              TOOLS I <span>KNOW.</span>
-            </SectionHeadingReveal>
+    <section className={`${styles.section} ${montserrat.variable}`} id="skills" aria-labelledby="skills-heading">
+      <header className={styles.heading}>
+        <SectionLabel>What I use</SectionLabel>
+        <SectionHeadingReveal id="skills-heading">Tools I know.</SectionHeadingReveal>
+      </header>
+      <motion.div
+        className={styles.field}
+        initial={reduced ? false : "hidden"}
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
+        variants={{ visible: { transition: { staggerChildren: reduced ? 0 : .026 } } }}
+      >
+        {lines.map((line) => (
+          <div className={styles.line} key={line[0].name}>
+            {line.map((skill) => (
+              <Word key={skill.name} skill={skill} reduced={reduced} />
+            ))}
           </div>
-          <p>From the first line of CSS to the systems behind the screen, these are the tools I use to bring ideas to life.</p>
-        </header>
-
-        <div className={styles.grid}>
-          {skillGroups.map((group, index) => (
-            <SkillCard
-              key={group.number}
-              group={group}
-              index={index}
-              progress={scrollYProgress}
-              active={activeIndex === index}
-              quiet={activeIndex !== index}
-              reducedMotion={reducedMotion}
-            />
-          ))}
-        </div>
-      </div>
+        ))}
+      </motion.div>
     </section>
   );
 }

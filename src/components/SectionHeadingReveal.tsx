@@ -27,7 +27,7 @@ export default function SectionHeadingReveal({
     >
       <motion.h2
         id={id}
-        className={className}
+        className={`${styles.heading} ${className ?? ""}`}
         variants={reducedMotion ? { hidden: { y: "0%" }, visible: { y: "0%" } } : { hidden: { y: "105%" }, visible: { y: "0%" } }}
         transition={{ duration: 0.75, ease: headingEase }}
       >

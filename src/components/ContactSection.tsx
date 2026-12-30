@@ -40,7 +40,7 @@ export default function ContactSection() {
             <SectionHeadingReveal className={styles.contactTitle} id="contact-heading">
               <span className={styles.contactLine}>Good ideas</span>
               <span className={styles.contactLine}>sound better</span>
-              <span className={styles.contactLine}><span className={styles.contactHighlight}>together.</span></span>
+              <span>together.</span>
             </SectionHeadingReveal>
             <p className={styles.contactDescription}>
               Have a project, a collaboration<br className={styles.desktopBreak} /> or just want to say hi?<br />
