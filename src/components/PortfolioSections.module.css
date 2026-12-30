@@ -62,7 +62,7 @@
 }
 
 .project {
-  --accent: #ffe64a;
+  --accent: #FBDD54;
   --edge: #070984;
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -74,9 +74,9 @@
 }
 
 .project[data-project-slug="rushd"],
-.project[data-project-slug="veltro"] { --accent: #83bcff; }
+.project[data-project-slug="veltro"] { --accent: #1238FF; }
 .project[data-project-slug="kira"],
-.project[data-project-slug="drip"] { --accent: #ffadd6; }
+.project[data-project-slug="drip"] { --accent: #BFD9FD; }
 
 .category, .counter {
   font-family: var(--font-mono), monospace;
