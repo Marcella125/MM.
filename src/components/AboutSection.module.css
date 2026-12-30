@@ -80,16 +80,20 @@
 }
 
 .fullScene, .fullCard { --scene-blue: #0220a1; }
-.fullScene[data-company="Fekra"], .fullCard[data-company="Fekra"] { --scene-blue: #0323a6; }
+.fullScene[data-company="Fekra"],
+.fullCard[data-company="Fekra"] {
+  --scene-blue: #BFD9FD;
+  --scene-text: var(--heading-navy);
+}
 .fullScene[data-company="Tasmeem"], .fullCard[data-company="Tasmeem"] { --scene-blue: #0123a3; }
 
 :is(.fullScene, .fullCard) :is(.sectionLabel, .chapterTitle, .chapterDescription, .chapterDetail, .tags li) {
-  color: #fff;
+  color: var(--scene-text, #fff);
 }
 
 :is(.fullScene, .fullCard) .tags li {
   background: #ffffff14;
-  border-color: #ffffff99;
+  border-color: color-mix(in srgb, currentColor 60%, transparent);
 }
 
 .sceneBackground {
