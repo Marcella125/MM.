@@ -56,14 +56,6 @@
   border-image-width: calc(var(--split) * var(--height)) min(49cqw, 87.16cqh) calc((99 - var(--split)) * var(--height));
 }
 
-.sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 32%, #1235f52e 100%);
-  mix-blend-mode: multiply;
-}
-
 /* The clear band below the side illustrations differs in each scene. */
 [data-company="Fekra"] .sky { --split: 50.7; }
 [data-company="Tasmeem"] .sky { --split: 58.3; }
