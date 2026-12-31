@@ -10,7 +10,9 @@ import pixel from "@/src/components/PixelProject.module.css";
 import Header from "./Header";
 import ProjectFooter from "./ProjectFooter";
 import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
-import { assetPath } from "@/src/lib/paths";
+import homeImage from "@/public/assets/Projects/FEMI/home.png";
+import bloomImage from "@/public/assets/Projects/FEMI/bloom.png";
+import bloodTestImage from "@/public/assets/Projects/FEMI/blood test img.png";
 import styles from "./ProjectExperience.module.css";
 
 type ProjectKey = "femi";
@@ -33,9 +35,9 @@ const projects = {
     principle: ["CARE", "WITH", "CLARITY."], principleNote: "Technology should make a complex space feel easier to navigate.",
     tech: ["React", "Vite", "Tailwind CSS", "Express", "PostgreSQL", "Google Gemini"],
     gallery: [
-      { src: "/assets/Projects/FEMI/home.png", label: "HOME / CYCLE OVERVIEW", alt: "Femi home dashboard with cycle tracking and daily check-in cards", width: 1907, height: 906 },
-      { src: "/assets/Projects/FEMI/bloom.png", label: "BLOOM AI", alt: "Femi Bloom AI assistant page with suggested health questions", width: 1627, height: 907 },
-      { src: "/assets/Projects/FEMI/blood%20test%20img.png", label: "BLOOD TESTS", alt: "Femi blood test upload and comparison page", width: 1627, height: 907 },
+      { src: homeImage.src, label: "HOME / CYCLE OVERVIEW", alt: "Femi home dashboard with cycle tracking and daily check-in cards", width: 1907, height: 906 },
+      { src: bloomImage.src, label: "BLOOM AI", alt: "Femi Bloom AI assistant page with suggested health questions", width: 1627, height: 907 },
+      { src: bloodTestImage.src, label: "BLOOD TESTS", alt: "Femi blood test upload and comparison page", width: 1627, height: 907 },
     ],
     statement: ["FEMI", "CARE WITH", "CLARITY."], next: "KIRA", nextHref: "/projects/kira",
   },
@@ -44,7 +46,7 @@ const projects = {
   intro: string[]; description: string; facets: string[];
   contributions: { title: string; detail: string }[];
   principle: string[]; principleNote: string; tech: string[];
-  gallery: { src: `/${string}`; label: string; alt: string; width: number; height: number }[];
+  gallery: { src: string; label: string; alt: string; width: number; height: number }[];
   statement: string[]; next: string; nextHref: string;
 }>;
 
@@ -117,7 +119,7 @@ export default function ProjectExperience({ project }: { project: ProjectKey }) 
       </div>
       <div className={styles.showcaseRail} ref={galleryRef} onScroll={syncActiveShot} role="region" tabIndex={0} aria-label={`${data.title} project images`}>
         {data.gallery.map((shot, index) => <motion.figure className={styles.showcaseSlide} key={shot.src} initial={reduced ? false : { opacity: 0, x: 35 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .5 }}>
-          <div className={styles.showcaseFrame}><Image src={assetPath(shot.src)} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 700px) 90vw, 75vw" priority={index === 0} /></div>
+          <div className={styles.showcaseFrame}><Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 700px) 90vw, 75vw" priority={index === 0} /></div>
           <figcaption><span>0{index + 1} / {shot.label}</span><span>{data.title}</span></figcaption>
         </motion.figure>)}
       </div>

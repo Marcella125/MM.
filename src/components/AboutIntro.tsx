@@ -1,6 +1,6 @@
 ﻿import Image from "next/image";
 import { Blocks, ChartColumn, Cloud, CodeXml, MapPin, MousePointerClick, PencilLine } from "lucide-react";
-import { assetPath } from "@/src/lib/paths";
+import profileImage from "@/public/assets/profile.jpeg";
 import SectionHeadingReveal from "./SectionHeadingReveal";
 import SectionLabel from "./SectionLabel";
 import styles from "./AboutIntro.module.css";
@@ -47,7 +47,7 @@ export default function AboutIntro() {
 
         <figure className={styles.portrait}>
           <Image
-            src={assetPath("/assets/profile.jpeg")}
+            src={profileImage.src}
             width={1254}
             height={1254}
             sizes="(max-width: 700px) 72vw, (max-width: 1400px) 35vw, 500px"

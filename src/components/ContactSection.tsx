@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ArrowUp, Mail } from "lucide-react";
 import type { MouseEvent } from "react";
-import { assetPath } from "@/src/lib/paths";
+import diskImage from "@/public/assets/disk.png";
 import ScrollReveal from "./ScrollReveal";
 import SectionHeadingReveal from "./SectionHeadingReveal";
 import { GithubLogo, InstagramLogo, LinkedinLogo } from "./SocialIcons";
@@ -53,7 +53,7 @@ export default function ContactSection() {
               <div className={styles.contactDisc}>
                 <Image
                   className={styles.contactDiscImage}
-                  src={assetPath("/assets/disk.png")}
+                  src={diskImage.src}
                   alt=""
                   width={1672}
                   height={941}

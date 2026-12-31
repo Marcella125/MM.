@@ -9,7 +9,14 @@ import {
 } from "framer-motion";
 import Image from "next/image";
 import type { MouseEvent } from "react";
-import { assetPath } from "@/src/lib/paths";
+import headphonesImage from "@/public/assets/headphones.png";
+import pinkTicketImage from "@/public/assets/Pink-Ticket.png";
+import neonFaceImage from "@/public/assets/neon-face.png";
+import cursorImage from "@/public/assets/cursor.png";
+import yellowXImage from "@/public/assets/yellow-x.png";
+import musicNoteImage from "@/public/assets/music-note.png";
+import starImage from "@/public/assets/star.png";
+import bluePictureImage from "@/public/assets/blue-picture.png";
 import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
 import { StoryExit } from "./StoryScroll";
 
@@ -178,7 +185,7 @@ function VisualAsset({
             >
               <Image
                 className="visual-asset"
-                src={assetPath(src as `/${string}`)}
+                src={src}
                 alt={alt}
                 width={width}
                 height={height}
@@ -210,7 +217,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
       </svg>
       <VisualAsset
         className="headphones"
-        src="/assets/headphones.png"
+        src={headphonesImage.src}
         width={1200}
         height={1064}
         priority
@@ -224,7 +231,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
       />
       <VisualAsset
         className="pink-ticket"
-        src="/assets/Pink-Ticket.png"
+        src={pinkTicketImage.src}
         width={250}
         height={100}
         delay={0.39}
@@ -237,7 +244,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
       />
       <VisualAsset
         className="neon-face"
-        src="/assets/neon-face.png"
+        src={neonFaceImage.src}
         width={130}
         height={130}
         delay={0.48}
@@ -250,7 +257,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
       />
       <VisualAsset
         className="cursor-sticker"
-        src="/assets/cursor.png"
+        src={cursorImage.src}
         width={180}
         height={180}
         delay={0.54}
@@ -263,7 +270,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
       />
       <VisualAsset
         className="yellow-x"
-        src="/assets/yellow-x.png"
+        src={yellowXImage.src}
         width={110}
         height={110}
         delay={0.62}
@@ -276,7 +283,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
       />
       <VisualAsset
         className="music-note"
-        src="/assets/music-note.png"
+        src={musicNoteImage.src}
         width={180}
         height={180}
         delay={0.69}
@@ -289,7 +296,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
       />
       <VisualAsset
         className="star-accent star-left"
-        src="/assets/star.png"
+        src={starImage.src}
         width={30}
         height={30}
         delay={0.76}
@@ -301,7 +308,7 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
       />
       <VisualAsset
         className="blue-picture blue-picture-left-top"
-        src="/assets/blue-picture.png"
+        src={bluePictureImage.src}
         width={130}
         height={130}
         delay={0.83}

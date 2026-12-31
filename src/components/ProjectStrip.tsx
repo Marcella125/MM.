@@ -3,7 +3,7 @@
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import Image from "next/image";
 import type { MouseEvent } from "react";
-import { assetPath } from "@/src/lib/paths";
+import yellowTicketImage from "@/public/assets/yellow-ticket.png";
 import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
 import { StoryExit } from "./StoryScroll";
 
@@ -63,7 +63,7 @@ export default function ProjectStrip() {
         >
           <Image
             className="project-ticket-image"
-            src={assetPath("/assets/yellow-ticket.png")}
+            src={yellowTicketImage.src}
             alt=""
             width={300}
             height={130}

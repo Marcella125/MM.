@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import type { CSSProperties } from "react";
-import { assetPath } from "@/src/lib/paths";
+import cursorPlaneYellowImage from "@/public/assets/cursor-plane-yellow.svg";
 import SoundProvider from "@/src/components/SoundProvider";
 import SmoothScroll from "@/src/components/SmoothScroll";
 import "./globals.css";
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 const cursorStyles = {
-  "--cursor-plane": `url("${assetPath("/assets/cursor-plane-yellow.svg")}") 5 4`,
+  "--cursor-plane": `url("${cursorPlaneYellowImage.src}") 5 4`,
 } as CSSProperties;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

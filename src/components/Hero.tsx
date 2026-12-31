@@ -10,7 +10,7 @@ import {
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
-import { assetPath } from "@/src/lib/paths";
+import diskImage from "@/public/assets/disk.png";
 import HeroVisuals from "./HeroVisuals";
 import { StoryExit } from "./StoryScroll";
 import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
@@ -96,7 +96,7 @@ export default function Hero() {
             <motion.div className="disk-motion">
               <Image
                 className="disk-asset"
-                src={assetPath("/assets/disk.png")}
+                src={diskImage.src}
                 alt=""
                 width={140}
                 height={140}

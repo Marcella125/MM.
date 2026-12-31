@@ -3,7 +3,12 @@
 import Image from "next/image";
 import { motion, type MotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { assetPath } from "@/src/lib/paths";
+import kloudrImage from "@/public/assets/kloudr.png";
+import kloudrLogoImage from "@/public/assets/kloudr-logo.webp";
+import fekraImage from "@/public/assets/fekra.png";
+import fekraLogoImage from "@/public/assets/fekra-logo.png";
+import tasmeemImage from "@/public/assets/tasmeem.png";
+import tasmeemLogoImage from "@/public/assets/tasmeem-logo.svg";
 import AboutIntro from "./AboutIntro";
 import SectionLabel from "./SectionLabel";
 import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
@@ -12,8 +17,8 @@ import styles from "./AboutSection.module.css";
 const chapters = [
   {
     company: "Kloudr",
-    sky: "/assets/kloudr.png",
-    logo: "/assets/kloudr-logo.webp",
+    sky: kloudrImage.src,
+    logo: kloudrLogoImage.src,
     title: ["FROM SEARCH", "TO CHAT."],
     description: "At Kloudr, I built an AI assistant that lets people ask questions about their documents. I connected Azure OpenAI and Cognitive Search with FastAPI, built the chat in React, and shipped it on Azure.",
     role: "KLOUDR · FULL-STACK DEVELOPER INTERN",
@@ -22,8 +27,8 @@ const chapters = [
   },
   {
     company: "Fekra",
-    sky: "/assets/fekra.png",
-    logo: "/assets/fekra-logo.png",
+    sky: fekraImage.src,
+    logo: fekraLogoImage.src,
     title: ["FROM BRIEF", "TO BROWSER."],
     description: "At Fekra Media, I turned client briefs into responsive websites and Shopify stores. I built interfaces in React and Next.js and wrote the code behind them in Node.js and Python.",
     role: "FEKRA MEDIA AGENCY · WEB DEVELOPER INTERN",
@@ -32,8 +37,8 @@ const chapters = [
   },
   {
     company: "Tasmeem",
-    sky: "/assets/tasmeem.png",
-    logo: "/assets/tasmeem-logo.svg",
+    sky: tasmeemImage.src,
+    logo: tasmeemLogoImage.src,
     title: ["BEHIND", "THE SCREENS."],
     description: "At Tasmeem, I built the dashboards behind rental and business websites. I connected booking calendars, inventory, and customer records to APIs so teams could manage them in one place.",
     role: "TASMEEM · FULL STACK DEVELOPER",
@@ -76,7 +81,7 @@ function LogoFilters() {
 function CompanyLogo({ chapter }: { chapter: Chapter }) {
   return (
     <div className={styles.companyLogo}>
-      <Image src={assetPath(chapter.logo)} alt={chapter.company} fill sizes="160px" />
+      <Image src={chapter.logo} alt={chapter.company} fill sizes="160px" />
     </div>
   );
 }
@@ -86,7 +91,7 @@ function ChapterSky({ chapter }: { chapter: Chapter }) {
     <div
       aria-hidden="true"
       className={styles.sky}
-      style={{ borderImageSource: `url("${assetPath(chapter.sky)}")` }}
+      style={{ borderImageSource: `url("${chapter.sky}")` }}
     />
   );
 }

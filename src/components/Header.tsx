@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import type { MouseEvent } from "react";
 import { useEffect, useState } from "react";
-import { assetPath } from "@/src/lib/paths";
+import brandLogo from "@/public/assets/MM. logo.png";
 import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
 import { useSound } from "./SoundProvider";
 
@@ -129,7 +129,7 @@ export default function Header() {
         <span
           className="logo-image"
           aria-hidden="true"
-          style={{ maskImage: `url("${assetPath("/assets/MM. logo.png")}")` }}
+          style={{ maskImage: `url("${brandLogo.src}")` }}
         />
       </Link>
 
