@@ -1,5 +1,5 @@
 ﻿import Image from "next/image";
-import { Blocks, ChartColumn, Cloud, CodeXml, MapPin, MousePointerClick, PencilLine } from "lucide-react";
+import { Blocks, ChartColumn, Clapperboard, Cloud, CodeXml, MapPin, MousePointerClick, PencilLine } from "lucide-react";
 import profileImage from "@/public/assets/profile.jpeg";
 import SectionHeadingReveal from "./SectionHeadingReveal";
 import SectionLabel from "./SectionLabel";
@@ -28,6 +28,7 @@ const interests = [
   ["Data & Analytics", ChartColumn],
   ["Software Architecture", Blocks],
   ["Interactive Web Experiences", MousePointerClick],
+  ["Motion Design", Clapperboard],
 ] as const;
 
 export default function AboutIntro() {
@@ -40,7 +41,7 @@ export default function AboutIntro() {
             <SectionHeadingReveal id="about-heading">About <span>me.</span></SectionHeadingReveal>
           </div>
           <p className={styles.bio}>
-            <strong>I’m Marcella Moussa,</strong> a Computer Science graduate from USEK.
+            <strong>I’m Marcella Moussa.</strong> I graduated from USEK in 2026 with a BSc in Computer Science.
             I design and build web apps, from the first sketch to the code that powers them.
           </p>
         </header>
