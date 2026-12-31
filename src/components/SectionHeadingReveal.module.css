@@ -25,6 +25,6 @@
   }
   .heading:hover > span:last-child {
     transform: translateY(-.035em) rotate(-1deg);
-    text-shadow: .05em .05em 0 #d7f50c;
+    text-shadow: .05em .05em 0 var(--yellow);
   }
 }

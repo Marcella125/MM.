@@ -197,6 +197,17 @@ export default function HeroVisuals({ pointerX, pointerY, scrollProgress, canPar
 
   return (
     <StoryExit className="hero-visual-layer" start={0.04} end={0.38} lift={44} ariaHidden>
+      {/* Map the stickers' dominant channels to #ffcc00 while preserving the ink and highlights. */}
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+        <defs>
+          <filter id="warm-lime" colorInterpolationFilters="sRGB">
+            <feColorMatrix values="0 1 0 0 0  0 .8 .2 0 0  0 0 1 0 0  0 0 0 1 0" />
+          </filter>
+          <filter id="warm-pink" colorInterpolationFilters="sRGB">
+            <feColorMatrix values="1 0 0 0 0  .76 .24 0 0 0  -.18 1.18 0 0 0  0 0 0 1 0" />
+          </filter>
+        </defs>
+      </svg>
       <VisualAsset
         className="headphones"
         src="/assets/headphones.png"

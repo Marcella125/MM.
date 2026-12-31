@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import ProjectArt from "@/src/components/ProjectArt";
+import pixel from "@/src/components/PixelProject.module.css";
 import Header from "./Header";
 import ProjectFooter from "./ProjectFooter";
 import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
@@ -16,7 +18,7 @@ type ProjectKey = "femi";
 const projects = {
   femi: {
     index: "04", title: "FEMI", category: "HEALTH TECHNOLOGY", subtitle: "AI-Powered Health Platform",
-    color: "#9f2058", wash: "#ffe1f2", base: "#ffffff", highlight: "#ffe1f2", heroBackground: "#9f2058", heroForeground: "#ffffff", heroHighlight: "#ffe1f2", principleBackground: "#9f2058", intro: ["A MORE", "THOUGHTFUL", "HEALTH SPACE."],
+    color: "var(--blue)", wash: "var(--sky-blue)", base: "var(--background)", highlight: "var(--project-accent)", heroBackground: "var(--blue)", heroForeground: "var(--off-white)", heroHighlight: "var(--project-accent)", principleBackground: "var(--blue)", intro: ["A MORE", "THOUGHTFUL", "HEALTH SPACE."],
     description: "A PCOS companion with a home dashboard, cycle calendar, health insights, reminders, blood test tools, and Bloom AI to help users explore their health data.",
     facets: ["PCOS CARE", "BLOOM AI", "FULL STACK"],
     contributions: [
@@ -79,20 +81,19 @@ export default function ProjectExperience({ project }: { project: ProjectKey }) 
     "--project-hero-foreground": data.heroForeground,
     "--project-hero-highlight": data.heroHighlight,
     "--project-principle-background": data.principleBackground,
-    "--blue": data.color,
-    "--blue-deep": data.color,
-    "--footer-accent": "#ffffff",
+    "--footer-accent": "var(--off-white)",
     "--footer-background": data.principleBackground,
     "--footer-highlight": data.highlight,
   } as CSSProperties;
 
-  return <main className={styles.page} data-project={project} style={theme}>
+  return <main className={`${styles.page} ${pixel.project}`} data-project={project} style={theme}>
     <Header />
 
-    <section className={styles.hero} aria-labelledby="project-title">
+    <section className={`${styles.hero} ${pixel.hero}`} aria-labelledby="project-title">
       <div className={styles.heroGrid} aria-hidden="true" />
+      <ProjectArt project="femi" />
       <div className={styles.heroTop}><Link href="/#projects"><ArrowLeft size={16} /> BACK TO PROJECTS</Link><span>SELECTED WORK / {data.index} — 04</span></div>
-      <div className={styles.heroMain}><span className={styles.eyebrow}>{data.category}</span><h1 id="project-title">{data.title}<span>.</span></h1><p>{data.subtitle}</p><div className={styles.heroTags}>{data.facets.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+      <div className={styles.heroMain}><span className={styles.eyebrow}>{data.category}</span><h1 id="project-title">{data.title}<span>.</span></h1><p>{data.subtitle}</p><div className={`${styles.heroTags} ${pixel.tags}`}>{data.facets.map(tag => <span key={tag}>{tag}</span>)}</div></div>
       <div className={styles.heroBottom}><span>SELECTED WORK / {data.index}</span><a href="#overview">SCROLL TO EXPLORE <ArrowDown size={17} /></a></div>
     </section>
 
@@ -133,7 +134,7 @@ export default function ProjectExperience({ project }: { project: ProjectKey }) 
       <div className={styles.builtLayout}><div className={styles.builtHeading}><h2 id="built-title">WHAT I <em>BUILT.</em></h2><p>My part in bringing it to life.</p></div><div className={styles.contributionGrid}>{data.contributions.map((item, index) => <button key={item.title} type="button" className={styles.contribution} aria-expanded={activeContribution === index} onClick={() => setActiveContribution(activeContribution === index ? null : index)}><span>0{index + 1}</span><strong>{item.title}</strong><small>{item.detail}</small></button>)}</div></div>
     </section>
 
-    <section className={styles.principle} aria-labelledby="principle-title">
+    <section className={`${styles.principle} ${pixel.principle}`} aria-labelledby="principle-title">
       <Marker number="05" label="THE IDEA" title={data.title} />
       <h2 id="principle-title">{data.principle.map((line, index) => <span key={line} className={index === 1 ? styles.principleAccent : ""}>{line}</span>)}</h2>
       <p>{data.principleNote}</p>

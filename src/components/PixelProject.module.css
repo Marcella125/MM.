@@ -1,0 +1,60 @@
+@import "@fontsource/bebas-neue/latin-400.css";
+
+.project {
+  --project-display: "Bebas Neue", var(--font-ui), sans-serif;
+  --project-accent: var(--yellow);
+}
+
+.project section h2, .project footer[aria-label] h2 {
+  font-family: var(--project-display);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: .95;
+}
+
+.project .hero {
+  background: linear-gradient(120deg, var(--blue), var(--heading-navy));
+  border-bottom: 5px solid var(--heading-navy);
+}
+
+.project .hero h1 {
+  margin: .085em 0 .07em -.015em;
+  font: 400 clamp(118px, min(21vw, 34svh), 390px)/.88 var(--project-display);
+  letter-spacing: .01em;
+  text-shadow: .025em .03em 0 var(--heading-navy);
+}
+
+.project .hero h1 span { color: var(--project-accent); text-shadow: inherit; }
+.project .hero .tags span {
+  border: 2px solid var(--heading-navy);
+  border-radius: 0;
+  color: var(--heading-navy);
+  background: var(--background);
+  box-shadow: 3px 3px 0 var(--heading-navy);
+}
+
+.art {
+  position: absolute;
+  right: 7%;
+  top: 53%;
+  transform: translateY(-50%);
+  width: min(36vw, 58svh, 580px);
+  pointer-events: none;
+}
+
+.project .principle, .project footer {
+  background-color: var(--heading-navy);
+  background-image: radial-gradient(#ffffff24 1px, transparent 1.5px);
+  background-size: 16px 16px;
+  border-top: 5px solid var(--heading-navy);
+}
+
+@media (max-width: 700px) {
+  .project .hero h1 { font-size: 24vw; margin-block: .18em .22em; }
+  .project .hero .tags span { padding: 7px 9px; }
+  .art { top: 45%; right: 3%; width: 33vw; }
+}
+
+@media (max-width: 380px) {
+  .art { top: 48%; width: 30vw; }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUp, Mail, Phone } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import type { MouseEvent } from "react";
 import { assetPath } from "@/src/lib/paths";
 import ScrollReveal from "./ScrollReveal";
@@ -73,10 +73,6 @@ export default function ContactSection() {
                   <span><strong>{label}</strong><small>{handle}</small></span>
                 </a>
               ))}
-              <a className={styles.contactPhone} href="tel:+96170335113">
-                <Phone aria-hidden="true" />
-                <span><strong>Phone</strong><small>+961 70 335 113</small></span>
-              </a>
             </ScrollReveal>
           </div>
         </div>

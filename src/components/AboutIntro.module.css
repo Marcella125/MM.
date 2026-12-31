@@ -3,9 +3,9 @@
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-height: calc(100svh - var(--header-clearance));
-  padding: clamp(56px, 7svh, 100px) 7vw;
+  padding: clamp(14px, 3svh, 52px) 7vw;
   color: var(--heading-navy);
-  background: radial-gradient(ellipse at 75% 50%, #deebff, transparent 48%);
+  background: radial-gradient(ellipse at 75% 50%, var(--sky-blue), transparent 48%);
 }
 
 .profile {
@@ -13,7 +13,7 @@
   grid-template-columns: 1.22fr 1fr;
   grid-template-areas: "heading portrait" "stats portrait" "interests portrait";
   align-items: center;
-  gap: clamp(24px, 4svh, 48px) 9%;
+  gap: clamp(14px, 3.5svh, 48px) 9%;
   width: min(100%, 1420px);
 }
 
@@ -22,8 +22,8 @@
 
 .bio {
   max-width: 46ch;
-  margin-top: clamp(18px, 3svh, 32px);
-  font-size: clamp(18px, 1.55vw, 26px);
+  margin-top: clamp(10px, 2.4svh, 32px);
+  font-size: clamp(18px, min(1.55vw, 2.8svh), 26px);
   letter-spacing: -.025em;
   line-height: 1.5;
   text-wrap: pretty;
@@ -35,8 +35,8 @@
   justify-self: center;
   width: min(94%, max(300px, 58svh), 510px);
   padding: 3% 3% 0;
-  background: white;
-  box-shadow: 0 2px 5px #071c4e14, 0 18px 40px #071c4e1c;
+  background: var(--off-white);
+  box-shadow: 0 2px 5px #071b5014, 0 18px 40px #071b501c;
   transform: rotate(3deg);
 }
 
@@ -54,14 +54,14 @@
   grid-area: stats;
   display: grid;
   grid-template-columns: 1fr 1fr 1.4fr;
-  padding-block: clamp(18px, 3svh, 32px);
-  border-block: 1px solid #1238ff33;
+  padding-block: clamp(10px, 2.4svh, 32px);
+  border-block: 1px solid #1235f533;
 }
 
 .stats div { display: flex; flex-direction: column-reverse; gap: 6px; }
-.stats div + div { border-left: 1px solid #1238ff33; padding-left: 17%; }
+.stats div + div { border-left: 1px solid #1235f533; padding-left: 17%; }
 .stats dd {
-  font-size: clamp(32px, 3vw, 52px);
+  font-size: clamp(32px, min(3vw, 5.5svh), 52px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.05em;
@@ -80,7 +80,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1em 1.25em;
   margin-top: 18px;
-  font-size: clamp(14px, 1.14vw, 18px);
+  font-size: clamp(14px, min(1.14vw, 2svh), 18px);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -.02em;
@@ -99,19 +99,21 @@
   flex: none;
   width: 2.2em;
   height: 2.2em;
-  padding: .44em;
+  padding: .34em;
+  border: .09em solid var(--heading-navy);
+  box-shadow: .08em .12em 0 var(--heading-navy);
   border-radius: .55em;
-  color: white;
+  color: var(--off-white);
   background: var(--blue);
   rotate: -6deg;
 }
 .interests li:nth-child(3n + 2) svg {
-  background: #d7f50c;
+  background: var(--yellow);
   color: var(--heading-navy);
   rotate: 6deg;
 }
 .interests li:nth-child(3n) svg {
-  background: #dce6ff;
+  background: var(--background);
   color: var(--blue);
   rotate: 4deg;
 }
@@ -126,7 +128,7 @@
   .interests li:hover svg {
     rotate: 0deg;
     scale: 1.12;
-    box-shadow: 0 4px 0 #071c4e;
+    box-shadow: 0 .22em 0 var(--heading-navy);
   }
 }
 
@@ -135,6 +137,15 @@
   .profile { column-gap: 5%; }
   .stats div + div { padding-left: 10%; }
   .stats dt { letter-spacing: 0; }
+}
+
+@media (min-width: 701px) and (max-height: 720px) {
+  .profile { row-gap: 2.5svh; }
+  .heading h2 { font-size: min(6vw, 8svh); }
+  .title p { margin-bottom: 10px; }
+  .bio { font-size: clamp(15px, 2.65svh, 19px); line-height: 1.35; }
+  .stats { padding-block: 1.8svh; }
+  .interests ul { margin-top: 10px; row-gap: .65em; font-size: 14px; }
 }
 
 @media (max-width: 700px) {
@@ -146,11 +157,34 @@
     row-gap: 32px;
   }
   .portrait { width: min(82%, 340px); margin-block: 12px 4px; transform: none; }
-  .bio { font-size: 17px; }
+  .bio { margin-top: clamp(18px, 3svh, 32px); font-size: 17px; }
+  .stats { padding-block: clamp(18px, 3svh, 32px); }
   .stats dt { font-size: clamp(9px, 2.55vw, 12px); }
   .interests ul { column-gap: 1em; }
 }
 
 @media (max-width: 360px) {
   .interests ul { font-size: 13px; column-gap: .75em; }
+}
+
+@media (min-width: 701px) and (max-height: 560px) {
+  .canvas { padding: 2svh 3vw; }
+  .profile {
+    max-width: 1280px;
+    grid-template-columns: 38fr 26fr 36fr;
+    grid-template-areas: "heading portrait interests" "stats portrait interests";
+    gap: 3svh 3%;
+  }
+  .heading { display: block; }
+  .heading h2 { font-size: min(6.6vw, 10svh); }
+  .heading h2 span { display: inline-block; }
+  .title p { margin-bottom: 6px; font-size: 10px; }
+  .bio { margin-top: 2svh; font-size: clamp(12px, 1.65vw, 16px); line-height: 1.3; }
+  .portrait { width: min(100%, 53svh); }
+  .portrait figcaption { font-size: clamp(9px, 1.2vw, 12px); }
+  .stats { padding-block: 2svh; }
+  .stats dt { font-size: 9px; }
+  .stats dd { font-size: 24px; }
+  .interests ul { grid-template-columns: 1fr; gap: 1.6svh; margin-top: 2svh; font-size: clamp(11px, 1.5vw, 15px); }
+  .interests svg { width: 2em; height: 2em; }
 }

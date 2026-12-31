@@ -1,13 +1,28 @@
 ﻿import Image from "next/image";
-import { Blocks, BrainCircuit, ChartColumn, Cloud, CodeXml, MapPin, MousePointerClick, PencilLine } from "lucide-react";
+import { Blocks, ChartColumn, Cloud, CodeXml, MapPin, MousePointerClick, PencilLine } from "lucide-react";
 import { assetPath } from "@/src/lib/paths";
 import SectionHeadingReveal from "./SectionHeadingReveal";
 import SectionLabel from "./SectionLabel";
 import styles from "./AboutIntro.module.css";
 
+function NeuralIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 5.5a3 3 0 0 0-6 0v.6a4 4 0 0 0-2 6.4 4 4 0 0 0 1.7 6.3A3.2 3.2 0 0 0 11 18Z" />
+      <path d="M5 6a3 3 0 0 0 1.5 2.1M11 14a3 3 0 0 0-3-3M3 12.5l1.5 1" />
+      <path d="M11 8h4l3-3m-7 7h10m-10 4h4l3 3" />
+      <g fill="currentColor" stroke="none">
+        <circle cx="18" cy="5" r="2" />
+        <circle cx="21" cy="12" r="2" />
+        <circle cx="18" cy="19" r="2" />
+      </g>
+    </svg>
+  );
+}
+
 const interests = [
   ["Full-Stack Development", CodeXml],
-  ["Artificial Intelligence", BrainCircuit],
+  ["Artificial Intelligence", NeuralIcon],
   ["UI/UX Design", PencilLine],
   ["Cloud Computing", Cloud],
   ["Data & Analytics", ChartColumn],
@@ -20,8 +35,10 @@ export default function AboutIntro() {
     <div className={styles.canvas}>
       <div className={styles.profile}>
         <header className={styles.heading}>
-          <SectionLabel>Who I am</SectionLabel>
-          <SectionHeadingReveal id="about-heading">About <span>me.</span></SectionHeadingReveal>
+          <div className={styles.title}>
+            <SectionLabel>Who I am</SectionLabel>
+            <SectionHeadingReveal id="about-heading">About <span>me.</span></SectionHeadingReveal>
+          </div>
           <p className={styles.bio}>
             <strong>I’m Marcella Moussa,</strong> a Computer Science graduate from USEK.
             I design and build web apps, from the first sketch to the code that powers them.

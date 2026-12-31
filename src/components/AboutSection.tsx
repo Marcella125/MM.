@@ -12,24 +12,30 @@ import styles from "./AboutSection.module.css";
 const chapters = [
   {
     company: "Kloudr",
-    title: ["BUILDING", "AT KLOUDR."],
-    description: "As a Full-Stack Developer Intern at Kloudr, I built a FastAPI backend integrating Azure OpenAI and Cognitive Search, plus a responsive React frontend with Markdown, code blocks, typing indicators, and error handling. I configured secure frontend-to-backend communication and deployed, tested, and monitored the app on Azure App Services.",
+    sky: "/assets/kloudr.png",
+    logo: "/assets/kloudr-logo.webp",
+    title: ["FROM SEARCH", "TO CHAT."],
+    description: "At Kloudr, I built an AI assistant that lets people ask questions about their documents. I connected Azure OpenAI and Cognitive Search with FastAPI, built the chat in React, and shipped it on Azure.",
     role: "KLOUDR · FULL-STACK DEVELOPER INTERN",
     period: "JUN — AUG 2025 · BEIRUT",
     tags: ["REACT", "FASTAPI", "AZURE AI"],
   },
   {
     company: "Fekra",
-    title: ["CREATING", "AT FEKRA."],
-    description: "As a Web Developer Intern at Fekra Media Agency, I developed full-stack client websites and responsive platforms using React, Next.js, Node.js, and Python. I also customized Shopify sites and built user-friendly interfaces with a focus on performance, usability, and clean UI/UX.",
+    sky: "/assets/fekra.png",
+    logo: "/assets/fekra-logo.png",
+    title: ["FROM BRIEF", "TO BROWSER."],
+    description: "At Fekra Media, I turned client briefs into responsive websites and Shopify stores. I built interfaces in React and Next.js and wrote the code behind them in Node.js and Python.",
     role: "FEKRA MEDIA AGENCY · WEB DEVELOPER INTERN",
     period: "NOV 2025 — DEC 2026 · BEIRUT",
     tags: ["NEXT.JS", "NODE.JS", "SHOPIFY"],
   },
   {
     company: "Tasmeem",
-    title: ["BUILDING", "AT TASMEEM."],
-    description: "At Tasmeem in Beirut, I developed full-stack applications and responsive websites for multiple clients. I built CMS platforms and admin dashboards for inventory, bookings, customer data, content, and business operations, with accessible, responsive interfaces and API, database, and third-party integrations for rental platforms and business websites.",
+    sky: "/assets/tasmeem.png",
+    logo: "/assets/tasmeem-logo.svg",
+    title: ["BEHIND", "THE SCREENS."],
+    description: "At Tasmeem, I built the dashboards behind rental and business websites. I connected booking calendars, inventory, and customer records to APIs so teams could manage them in one place.",
     role: "TASMEEM · FULL STACK DEVELOPER",
     period: "JAN — SEPT 2026",
     tags: ["CMS & DASHBOARDS", "API INTEGRATION", "UI/UX"],
@@ -37,7 +43,7 @@ const chapters = [
 ] as const;
 
 const transitions = [[0.27, 0.4], [0.6, 0.73]] as const;
-const chapterImages = ["/assets/kloudr.png", "/assets/fekra.png", "/assets/tasmeem.png"] as const;
+type Chapter = (typeof chapters)[number];
 
 function smoothStep(value: number, start: number, end: number) {
   const t = Math.min(1, Math.max(0, (value - start) / (end - start)));
@@ -46,6 +52,43 @@ function smoothStep(value: number, start: number, end: number) {
 
 function chapterAt(value: number) {
   return transitions.reduce((chapter, [start, end]) => value >= (start + end) / 2 ? chapter + 1 : chapter, 1);
+}
+
+function LogoFilters() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+      <defs>
+        <filter id="company-ink">
+          <feFlood floodColor="var(--heading-navy)" />
+          <feComposite in2="SourceAlpha" operator="in" />
+        </filter>
+        <filter id="kloudr-ink" colorInterpolationFilters="sRGB">
+          {/* The Kloudr WebP uses white in place of transparency. */}
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.25 0 0 1.22 0" result="mask" />
+          <feFlood floodColor="var(--heading-navy)" />
+          <feComposite in2="mask" operator="in" />
+        </filter>
+      </defs>
+    </svg>
+  );
+}
+
+function CompanyLogo({ chapter }: { chapter: Chapter }) {
+  return (
+    <div className={styles.companyLogo}>
+      <Image src={assetPath(chapter.logo)} alt={chapter.company} fill sizes="160px" />
+    </div>
+  );
+}
+
+function ChapterSky({ chapter }: { chapter: Chapter }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={styles.sky}
+      style={{ borderImageSource: `url("${assetPath(chapter.sky)}")` }}
+    />
+  );
 }
 
 function ChapterContent({ index, progress, active, reducedMotion }: {
@@ -63,7 +106,7 @@ function ChapterContent({ index, progress, active, reducedMotion }: {
 
   return (
     <motion.article
-      className={`${styles.contentScene} ${styles.fullScene}`}
+      className={styles.fullScene}
       data-company={chapter.company}
       style={{
         clipPath: reducedMotion ? "none" : reveal,
@@ -72,8 +115,8 @@ function ChapterContent({ index, progress, active, reducedMotion }: {
       }}
       aria-hidden={!active}
     >
-      <Image className={styles.sceneBackground} src={assetPath(chapterImages[index - 1])} alt="" fill sizes="100vw" />
-      <div className={styles.sectionLabel}>ABOUT ME</div>
+      <ChapterSky chapter={chapter} />
+      <CompanyLogo chapter={chapter} />
       <h3 className={styles.chapterTitle}>
         <span>{chapter.title[0]}</span>
         <span>{chapter.title[1]}</span>
@@ -94,29 +137,14 @@ function MobileChapterCard({ index, reducedMotion }: { index: number; reducedMot
   return (
     <motion.article
       data-company={chapter.company}
-      className={`${styles.mobileCard} ${styles.fullCard}`}
+      className={styles.mobileCard}
       aria-label={`${index} of ${chapters.length}: ${chapter.company}`}
       initial={reducedMotion ? false : { opacity: 0, y: 54, scale: 0.975 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={viewport}
       transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.div
-        className={styles.mobileCardVisual}
-        aria-hidden="true"
-        initial={reducedMotion ? false : { scale: 1.08 }}
-        whileInView={{ scale: 1 }}
-        viewport={viewport}
-        transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Image
-          className={styles.chapterImage}
-          src={assetPath(chapterImages[index - 1])}
-          alt=""
-          fill
-          sizes="calc(100vw - 36px)"
-        />
-      </motion.div>
+      <ChapterSky chapter={chapter} />
 
       <motion.div
         className={styles.mobileCardContent}
@@ -125,6 +153,7 @@ function MobileChapterCard({ index, reducedMotion }: { index: number; reducedMot
         viewport={viewport}
         transition={{ duration: 0.62, delay: reducedMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
       >
+        <CompanyLogo chapter={chapter} />
         <h3 className={styles.chapterTitle}>
           <span>{chapter.title[0]}</span>
           <span>{chapter.title[1]}</span>
@@ -149,6 +178,7 @@ export default function AboutSection() {
 
   return (
     <section className={styles.section} id="about" aria-labelledby="about-heading">
+      <LogoFilters />
       <div className={styles.intro}>
         <AboutIntro />
       </div>

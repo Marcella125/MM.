@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   background: var(--background);
-  color: #070707;
+  color: var(--heading-navy);
   scroll-margin-top: var(--header-clearance);
 }
 
@@ -23,117 +23,130 @@
 
 .mobileScroller { display: none; }
 
-.chapterImage { object-fit: cover; object-position: center; }
-
-.sectionLabel {
-  margin-bottom: clamp(26px, 4vh, 38px);
-  color: var(--blue);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+.fullScene, .mobileCard {
+  --highlight: var(--yellow);
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  color: var(--heading-navy);
+  background: var(--sky-blue);
 }
 
-.contentScene {
+.fullScene {
   position: absolute;
   inset: 0;
+  container-type: size;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  align-items: flex-start;
-  padding: clamp(62px, 8vh, 112px) clamp(48px, 5vw, 98px);
   pointer-events: none;
   will-change: clip-path;
 }
 
+/* Stretch only the empty central strips of the 1672 × 940 artwork. */
+.sky {
+  --split: 49;
+  --height: min(1cqh, .5622cqw);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-image-slice: calc(var(--split) * 1%) 49% calc((99 - var(--split)) * 1%) fill;
+  border-image-width: calc(var(--split) * var(--height)) min(49cqw, 87.16cqh) calc((99 - var(--split)) * var(--height));
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 32%, #1235f52e 100%);
+  mix-blend-mode: multiply;
+}
+
+/* The clear band below the side illustrations differs in each scene. */
+[data-company="Fekra"] .sky { --split: 50.7; }
+[data-company="Tasmeem"] .sky { --split: 58.3; }
+
+.companyLogo {
+  position: relative;
+  flex: none;
+  height: clamp(62px, 11cqh, 96px);
+  aspect-ratio: 1.15;
+  margin-bottom: clamp(10px, 2svh, 20px);
+}
+
+.companyLogo img { object-fit: contain; filter: url("#company-ink"); }
+[data-company="Kloudr"] .companyLogo {
+  aspect-ratio: 2.55;
+  height: clamp(46px, 8cqh, 70px);
+}
+[data-company="Kloudr"] .companyLogo img { filter: url("#kloudr-ink"); }
+
 .chapterTitle {
   composes: heading from "./SectionHeadingReveal.module.css";
+  font-size: min(6vw, 10cqh, 94px);
 }
+
 .chapterTitle span { display: block; white-space: nowrap; }
+.chapterTitle span:last-child {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin-inline: auto;
+  color: var(--blue);
+  text-shadow: .035em .035em 0 var(--off-white);
+}
+
+.chapterTitle span:last-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 56% -.13em 0;
+  rotate: -1.5deg;
+  background: var(--highlight);
+  clip-path: polygon(0 15%, 3% 15%, 3% 0, 98% 0, 98% 15%, 100% 15%, 100% 85%, 97% 85%, 97% 100%, 2% 100%, 2% 85%, 0 85%);
+}
 
 @media (hover: hover) and (pointer: fine) {
-  .contentScene[aria-hidden="false"] .chapterTitle { pointer-events: auto; }
+  .fullScene[aria-hidden="false"] .chapterTitle { pointer-events: auto; }
 }
 
 .chapterDescription {
-  max-width: 640px;
-  margin: clamp(25px, 4vh, 46px) 0 0;
-  color: #344154;
-  font-size: clamp(15px, 1.14vw, 20px);
-  line-height: 1.55;
-}
-.chapterDetail {
-  margin: clamp(24px, 3vh, 38px) 0 0;
-  color: var(--blue);
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-.tags li { padding: 7px 9px; border: 1px solid rgba(18, 56, 255, 0.32); color: #243785; font-family: var(--font-mono), monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; }
-
-.fullScene {
-  background: var(--scene-blue);
-  padding: 3svh 51% 18svh 6%;
-}
-
-.fullScene, .fullCard { --scene-blue: #0220a1; }
-.fullScene[data-company="Fekra"],
-.fullCard[data-company="Fekra"] {
-  --scene-blue: #BFD9FD;
-  --scene-text: var(--heading-navy);
-}
-.fullScene[data-company="Tasmeem"], .fullCard[data-company="Tasmeem"] { --scene-blue: #0123a3; }
-
-:is(.fullScene, .fullCard) :is(.sectionLabel, .chapterTitle, .chapterDescription, .chapterDetail, .tags li) {
-  color: var(--scene-text, #fff);
-}
-
-:is(.fullScene, .fullCard) .tags li {
-  background: #ffffff14;
-  border-color: color-mix(in srgb, currentColor 60%, transparent);
-}
-
-.sceneBackground {
-  z-index: -1;
-  object-fit: contain;
-  object-position: right bottom;
-}
-
-.fullScene .chapterTitle { font-size: min(5.4vw, 8svh, 86px); }
-.fullScene .sectionLabel { margin-bottom: 2svh; }
-.fullScene .chapterDescription {
+  width: min(54vw, 680px);
   margin-top: 2svh;
-  font-size: clamp(13px, min(1.3vw, 2.15svh), 20px);
+  text-wrap: balance;
+  font-size: clamp(13px, min(1.5vw, 2.5cqh), 20px);
   line-height: 1.45;
 }
-.fullScene .chapterDetail { margin-top: 2svh; }
 
-@media (min-width: 701px) and (orientation: landscape) {
-  .fullScene:is([data-company="Kloudr"], [data-company="Tasmeem"]) { padding-inline: 53% 5%; }
+.chapterDetail {
+  max-width: 55vw;
+  text-wrap: balance;
+  margin-top: 2svh;
+  font: 700 10px/1.5 var(--font-mono), monospace;
+  letter-spacing: .11em;
+  text-transform: uppercase;
 }
 
-@media (min-width: 701px) and (min-aspect-ratio: 18/10) {
-  .fullScene .sceneBackground { object-fit: cover; object-position: center 65%; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.tags li {
+  padding: 7px 9px;
+  background: var(--off-white);
+  border: 2px solid var(--heading-navy);
+  box-shadow: 2px 2px var(--heading-navy);
+  font: 700 9px/1.5 var(--font-mono), monospace;
+  letter-spacing: .06em;
 }
-
-@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
-  .fullScene { padding: 5svh 8% 40vw; }
-}
+.tags li:first-child { background: var(--highlight); }
+.tags li:last-child { background: var(--blue); color: var(--off-white); }
 
 @media (min-width: 701px) and (max-height: 560px) {
-  .fullScene { padding: 1svh 51% 12svh 4%; }
-  .fullScene .sectionLabel { display: none; }
-  .fullScene .chapterDescription { font-size: 12px; line-height: 1.3; }
-  .fullScene .chapterDetail { font-size: 8px; }
-  .fullScene .tags { margin-top: 6px; }
-  .fullScene .tags li { padding: 3px 5px; font-size: 8px; }
-}
-
-@media (max-width: 1100px) {
-  .chapterDescription { font-size: clamp(14px, 1.5vw, 17px); }
+  .fullScene .companyLogo { height: 13svh; margin-bottom: 6px; }
+  .chapterDescription { line-height: 1.3; }
+  .chapterDetail { font-size: 8px; }
+  .tags { margin-top: 6px; }
+  .tags li { padding: 3px 5px; font-size: 8px; }
 }
 
 @media (max-width: 700px) {
@@ -141,54 +154,29 @@
   .story { display: none; }
   .mobileScroller {
     display: grid;
-    grid-auto-flow: row;
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-    width: 100%;
     padding: 0 18px 36px;
   }
-  .mobileCard {
-    display: grid;
-    grid-template-rows: auto min(78vw, 420px);
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid rgba(18, 56, 255, 0.16);
-    background: var(--scene-blue);
-  }
-  .mobileCardVisual {
-    grid-row: 2;
-    position: relative;
-    min-height: 0;
-    overflow: hidden;
-    mask-image: linear-gradient(transparent, black 16px);
-  }
-  .fullCard .chapterImage { object-position: right bottom; }
-  .fullCard:is([data-company="Kloudr"], [data-company="Tasmeem"]) .chapterImage { object-position: left bottom; }
-  .fullCard .mobileCardContent { align-items: flex-start; text-align: left; }
+  .mobileCard { container-type: inline-size; overflow: hidden; border: 1px solid rgba(18, 53, 245, .16); }
+  .mobileCard .sky { --height: .5622cqw; }
   .mobileCardContent {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(18px, 2.8svh, 26px) 22px 10px;
-    text-align: center;
+    padding: 24vw 22px;
+    text-wrap: balance;
   }
+  .companyLogo { height: 68px; }
+  [data-company="Kloudr"] .companyLogo { height: 48px; }
   .chapterTitle { font-size: min(var(--editorial-heading-size), 11.5vw); }
-  .sectionLabel { display: none; }
-  .chapterDescription { max-width: 350px; margin-top: 16px; font-size: 13px; line-height: 1.55; }
-  .chapterDetail { margin-top: 14px; font-size: clamp(9px, 2.6vw, 11px); line-height: 1.6; letter-spacing: .05em; }
-}
-
-@media (max-width: 700px) and (max-height: 700px) {
-  .chapterDescription { margin-top: 14px; font-size: 12px; }
-  .chapterDetail { margin-top: 12px; }
+  .mobileCard .chapterTitle { font-size: min(10.3vw, 62px); }
+  .chapterDescription { width: min(100%, 350px); margin-top: 16px; font-size: 13px; line-height: 1.55; }
+  .chapterDetail { max-width: 100%; margin-top: 14px; font-size: clamp(9px, 2.6vw, 11px); line-height: 1.6; letter-spacing: .05em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contentScene { will-change: auto; }
-
-  .contentScene[aria-hidden="false"] { opacity: 1 !important; visibility: visible !important; }
-
-  .contentScene[aria-hidden="true"] { opacity: 0 !important; visibility: hidden !important; }
-
+  .fullScene { will-change: auto; }
+  .fullScene[aria-hidden="true"] { opacity: 0 !important; visibility: hidden !important; }
   .chapterTitle { clip-path: none !important; }
 }

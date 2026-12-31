@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import ProjectArt from "@/src/components/ProjectArt";
+import pixel from "@/src/components/PixelProject.module.css";
 import Header from "@/src/components/Header";
 import ProjectFooter from "@/src/components/ProjectFooter";
 import { useHydratedReducedMotion } from "@/src/components/useHydratedReducedMotion";
@@ -42,11 +44,12 @@ export default function KiraExperience() {
   const { scrollYProgress } = useScroll({ target: pipelineRef, offset: ["start 0.8", "end 0.35"] });
   const connectionProgress = useTransform(scrollYProgress, [0.05, 0.85], [0, 1]);
 
-  return <main className={styles.page}>
+  return <main className={`${styles.page} ${pixel.project}`}>
     <Header />
 
-    <section className={styles.hero} aria-labelledby="kira-title">
+    <section className={`${styles.hero} ${pixel.hero}`} aria-labelledby="kira-title">
       <div className={styles.heroGrid} aria-hidden="true" />
+      <ProjectArt project="kira" />
       <div className={styles.heroTop}>
         <Link href="/#projects" className={styles.back}><ArrowLeft size={16} /> BACK TO PROJECTS</Link>
         <span>SELECTED WORK / 03 — 04</span>
@@ -56,7 +59,7 @@ export default function KiraExperience() {
           <span className={styles.eyebrow}>INTERNAL PROJECT / AI SYSTEM</span>
           <h1 id="kira-title">KIRA<span>.</span></h1>
           <p>Internal AI Knowledge Assistant</p>
-          <div className={styles.heroTags}><span>AI</span><span>FULL STACK</span><span>AZURE</span></div>
+          <div className={`${styles.heroTags} ${pixel.tags}`}><span>AI</span><span>FULL STACK</span><span>AZURE</span></div>
         </div>
       </div>
       <div className={styles.heroBottom}><span>BUILT TO FIND WHAT MATTERS.</span><a href="#what-is-kira">SCROLL TO EXPLORE <ArrowDown size={17} /></a></div>
@@ -93,7 +96,7 @@ export default function KiraExperience() {
       <div className={styles.builtLayout}><div className={styles.builtHeading}><h2 id="built-title">WHAT I <em>BUILT.</em></h2><p>From retrieval to the experience around it.</p></div><div className={styles.contributionList}>{contributions.map((item, index) => <button type="button" className={styles.contribution} key={item.title} aria-expanded={activeContribution === index} onClick={() => setActiveContribution(activeContribution === index ? null : index)}><span className={styles.contributionIndex}>0{index + 1}</span><span className={styles.contributionContent}><strong>{item.title}</strong><span className={styles.contributionDetail}>{item.detail}</span></span></button>)}</div></div>
     </section>
 
-    <section className={styles.principle} aria-labelledby="principle-title">
+    <section className={`${styles.principle} ${pixel.principle}`} aria-labelledby="principle-title">
       <SectionMarker number="04" label="THE KEY PRINCIPLE" />
       <div className={styles.principleMain}><h2 id="principle-title">ANSWERS COME<br />FROM <em>COMPANY</em><br />DOCUMENTATION<span>.</span></h2><div className={styles.principleRule}><span>RELEVANT SOURCE FOUND → ANSWER</span><span>NO RELEVANT SOURCE → REFUSE</span></div></div>
       <p>When the information isn&apos;t there, Kira doesn&apos;t invent it.</p>

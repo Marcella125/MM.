@@ -1,8 +1,7 @@
 .transition {
-  --transition-bg: #fbddea;
-  --transition-border: #dfb4c6;
-  --transition-accent: #1238ff;
-  --transition-beat: #d44091;
+  --transition-bg: var(--sky-blue);
+  --transition-border: var(--medium-blue);
+  --transition-accent: var(--blue);
   position: relative;
   z-index: 2;
   margin-inline: calc(-1 * var(--page-pad-inline));
@@ -12,18 +11,6 @@
   color: var(--transition-accent);
   border-top: 1px solid var(--transition-border);
   pointer-events: none;
-}
-
-.transition[data-track="03"] {
-  --transition-bg: #f0f3d9;
-  --transition-border: #cdd2af;
-  --transition-beat: #ff4fb8;
-}
-
-.transition[data-track="04"] {
-  --transition-bg: #fbe5d6;
-  --transition-border: #dfbfa9;
-  --transition-beat: #d44091;
 }
 
 .inner {
@@ -41,7 +28,7 @@
 .title { font-size: 13px; font-weight: 600; }
 .waveform { display: flex; align-items: center; justify-content: center; gap: 5px; height: 54px; }
 .bar { display: block; flex: 1 1 0; max-width: 6px; height: 100%; border-radius: 4px; background: var(--transition-accent); transform-origin: center; }
-.bar:nth-child(5n) { background: var(--transition-beat); }
+.bar:nth-child(5n) { background: var(--yellow); }
 .note { justify-self: end; font-size: 48px; line-height: 1; }
 .progress { position: absolute; inset: auto 0 0; height: 2px; background: color-mix(in srgb, var(--transition-accent) 10%, transparent); }
 .progress > div { height: 100%; background: var(--transition-accent); transform-origin: left; }
