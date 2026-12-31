@@ -4,7 +4,7 @@ import {
   Children,
   type CSSProperties,
   type ReactNode,
-  useEffect,
+  useLayoutEffect,
   useRef,
 } from "react";
 import {
@@ -19,6 +19,8 @@ import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
 import styles from "./CinematicSectionStack.module.css";
 
 const sectionIds = ["work", "about", "projects", "skills", "contact"];
+const scrollTargets = ["work", "about", "experience", "projects", "skills", "contact"];
+const positionKey = "mm:homepage-position";
 const sceneDurations: number[] = [1.35, 4.3, 5, 1.4, 0];
 const totalScrollUnits = sceneDurations.reduce((sum, duration) => sum + duration, 0);
 const sceneStarts = sceneDurations.map((_, index) =>
@@ -150,34 +152,67 @@ export default function CinematicSectionStack({ children }: { children: ReactNod
   });
   const smoothProgress = useSpring(scrollYProgress, scrollSpring);
 
-  useEffect(() => {
-    let cancelled = false;
+  useLayoutEffect(() => {
+    const stack = stackRef.current;
+    if (!stack) return;
+    const clearance = () => parseFloat(getComputedStyle(stack).getPropertyValue("--header-clearance")) || 0;
 
-    function alignHashTarget() {
-      if (cancelled || !window.location.hash) return;
-
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      if (id !== "experience" && !sectionIds.includes(id)) return;
-
-      const target = document.getElementById(id);
-      const homepage = document.querySelector<HTMLElement>(".homepage");
-      if (!target || !homepage) return;
-
-      const clearance = Number.parseFloat(
-        window.getComputedStyle(homepage).getPropertyValue("--header-clearance"),
-      ) || 0;
-      const top = target.getBoundingClientRect().top + window.scrollY - clearance;
-      window.scrollTo({ top: Math.max(0, top), left: 0, behavior: "auto" });
+    // A menu hash can be several sections behind the actual reading position.
+    function savePosition() {
+      const line = clearance();
+      let id = "work";
+      let progress = 0;
+      for (const name of scrollTargets) {
+        const rect = document.getElementById(name)?.getBoundingClientRect();
+        if (!rect || rect.top > line) continue;
+        id = name;
+        progress = rect.height ? (line - rect.top) / rect.height : 0;
+      }
+      try {
+        sessionStorage.setItem(positionKey, JSON.stringify({ url: location.href, id, progress }));
+      } catch {
+        // Storage may be disabled. Leave native scroll restoration enabled.
+      }
     }
 
-    const timeout = window.setTimeout(alignHashTarget, 300);
-    void document.fonts.ready.then(alignHashTarget);
-    window.addEventListener("load", alignHashTarget);
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const reload = navigation?.type === "reload";
+    let id = reload ? "" : location.hash.slice(1);
+    let progress = 0;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(positionKey) ?? "null");
+      sessionStorage.removeItem(positionKey);
+      if (reload && saved?.url === location.href && Number.isFinite(saved.progress)) {
+        id = saved.id;
+        progress = saved.progress;
+      }
+    } catch {
+      // A fresh visit can still use its section link.
+    }
+
+    const target = scrollTargets.includes(id) ? document.getElementById(id) : null;
+    const initialUrl = location.href;
+    let cancelled = false;
+    function restore() {
+      if (!target || cancelled || location.href !== initialUrl) return;
+      const rect = target.getBoundingClientRect();
+      const top = window.scrollY + rect.top + progress * rect.height - clearance();
+      window.scrollTo({ top, behavior: reload ? "instant" : "auto" });
+    }
+
+    function cancel() { cancelled = true; }
+    const events = ["wheel", "touchstart", "pointerdown", "keydown", "pagehide"];
+    events.forEach(event => window.addEventListener(event, cancel, { passive: true }));
+    window.addEventListener("pagehide", savePosition);
+    window.addEventListener("load", restore);
+    if (reload) restore();
+    void document.fonts.ready.then(restore);
 
     return () => {
-      cancelled = true;
-      window.clearTimeout(timeout);
-      window.removeEventListener("load", alignHashTarget);
+      cancel();
+      events.forEach(event => window.removeEventListener(event, cancel));
+      window.removeEventListener("pagehide", savePosition);
+      window.removeEventListener("load", restore);
     };
   }, []);
 
