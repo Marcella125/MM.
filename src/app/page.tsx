@@ -3,6 +3,7 @@ import AboutSection from "@/src/components/AboutSection";
 import Hero from "@/src/components/Hero";
 import ProjectStrip from "@/src/components/ProjectStrip";
 import ProjectsSection from "@/src/components/ProjectsSection";
+import MessageRadio from "@/src/components/MessageRadio";
 import ContactSection from "@/src/components/ContactSection";
 import SkillsSection from "@/src/components/SkillsSection";
 import CinematicSectionStack from "@/src/components/CinematicSectionStack";
@@ -20,6 +21,7 @@ export default function Home() {
         <AboutSection />
         <ProjectsSection />
         <SkillsSection />
+        <MessageRadio />
         <ContactSection />
       </CinematicSectionStack>
     </main>

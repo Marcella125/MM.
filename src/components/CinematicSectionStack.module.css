@@ -24,8 +24,6 @@
 
 .panel:not(:first-child) {
   opacity: 0;
-  border-top: 1px solid rgba(18, 53, 245, 0.42);
-  box-shadow: 0 -28px 72px rgba(17, 33, 65, 0.22);
 }
 
 .surface {
@@ -35,14 +33,6 @@
   transform-origin: 50% 18%;
   background: var(--background);
   will-change: transform, filter;
-}
-
-.panel:nth-child(2),
-.panel:nth-child(3),
-.panel:nth-child(4),
-.panel:nth-child(5) {
-  border-top: 0;
-  box-shadow: none;
 }
 
 .homeLayer {
@@ -121,21 +111,10 @@
 
   .panel + .panel {
     margin-top: -10px;
-    box-shadow:
-      0 -1px 0 rgba(18, 53, 245, 0.28),
-      0 -18px 42px rgba(17, 33, 65, 0.15);
   }
 
   .panel:nth-child(2) {
     margin-top: 0;
-    box-shadow: none;
-  }
-
-  .panel:nth-child(3),
-  .panel:nth-child(4),
-  .panel:nth-child(5) {
-    border-top: 0;
-    box-shadow: none;
   }
 
   .surface {
@@ -162,15 +141,7 @@
     top: auto;
   }
 
-  .panel:nth-child(3) {
-    margin-top: 0;
-  }
-
-  .panel:nth-child(4) {
-    margin-top: 0;
-  }
-
-  .panel:nth-child(5) {
+  .panel + .panel {
     margin-top: 0;
   }
 }
