@@ -430,9 +430,19 @@
 }
 
 .contactInner { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100svh - 88px); padding: clamp(58px, 9svh, 108px) var(--page-pad-inline) 0; }
-.contactLayout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.08fr) minmax(225px, 0.6fr); align-items: center; gap: clamp(12px, 2vw, 32px); min-height: 490px; }
+.contactLayout {
+  --contact-gap: clamp(12px, 2vw, 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.08fr) minmax(0, 0.86fr);
+  align-items: center;
+  gap: var(--contact-gap);
+  min-height: 490px;
+}
 @media (min-width: 1101px) {
-  .contactLayout { transform: translateY(1cm); }
+  .contactLayout { container-type: inline-size; transform: translateY(1cm); }
+  .contactIntro { width: calc(100% + var(--contact-gap)); }
+  .contactIntro .contactTitle { font-size: min(var(--editorial-heading-size), 4.8cqw); }
+  .contactLinks { width: max(225px, 70%); justify-self: end; }
 }
 .contactIntro { position: relative; z-index: 2; min-width: 0; }
 .contactBody { display: contents; }
@@ -485,14 +495,18 @@
 .contactSection a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 
 @media (max-width: 1100px) {
-  .contactLayout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 22px; }
+  .contactLayout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .contactLinks { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .contactVisual { width: calc((100% - 22px) / 2); justify-self: center; }
 }
 
 @media (max-width: 700px) {
   .contactSection { height: 100svh; min-height: 0; }
   .contactInner { height: 100svh; min-height: 0; padding: calc(var(--header-clearance) + 4px) 16px 0; }
-  .contactLayout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: center; gap: 10px; min-height: 0; }
+  .contactLayout { grid-template-rows: auto minmax(0, 1fr); gap: 10px; min-height: 0; }
   .contactBody { display: flex; flex-direction: column; align-self: center; gap: 12px; min-width: 0; width: 100%; }
   .contactDescription { margin-top: 14px; font-size: 11px; line-height: 1.45; }
   .desktopBreak { display: none; }
