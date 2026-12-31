@@ -429,7 +429,7 @@
   scroll-margin-top: var(--header-clearance);
 }
 
-.contactInner { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100svh - 88px); padding: clamp(58px, 9vh, 108px) var(--page-pad-inline) 0; }
+.contactInner { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: calc(100svh - 88px); padding: clamp(58px, 9svh, 108px) var(--page-pad-inline) 0; }
 .contactLayout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.08fr) minmax(225px, 0.6fr); align-items: center; gap: clamp(12px, 2vw, 32px); min-height: 490px; }
 @media (min-width: 1101px) {
   .contactLayout { transform: translateY(1cm); }
@@ -438,20 +438,37 @@
 .contactBody { display: contents; }
 .contactTitle { width: max-content; white-space: nowrap; }
 .contactLine { display: block; }
-.contactDescription { margin: clamp(28px, 4vh, 48px) 0 0; font-family: var(--font-mono), monospace; font-size: clamp(12px, 1vw, 15px); line-height: 1.6; }
+.contactDescription { margin: clamp(28px, 4svh, 48px) 0 0; font-family: var(--font-mono), monospace; font-size: clamp(12px, 1vw, 15px); line-height: 1.6; }
 .contactDescription a { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .contactDescription a:hover { color: var(--blue); }
 
 .contactVisual { position: relative; z-index: 1; display: grid; place-items: center; min-width: 0; width: 100%; }
-.contactDisc { position: relative; width: min(100%, 520px); aspect-ratio: 1; }
-.contactDiscImage { position: absolute; top: 50%; left: 50%; display: block; width: 175%; max-width: none; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 16px 18px rgba(18, 53, 245, 0.14)); animation: contact-disc-spin 12s linear infinite; will-change: transform; }
-
-@keyframes contact-disc-spin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+.contactDisc {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
 }
 
-.contactLinks { position: relative; z-index: 2; display: grid; gap: clamp(24px, 3vh, 38px); min-width: 0; }
+/* Center the transparent canvas in the square independently of its spin. */
+.contactDiscImage {
+  display: block;
+  width: 175%;
+  max-width: none;
+  height: auto;
+  transform-origin: center;
+  filter: drop-shadow(0 16px 18px rgba(18, 53, 245, 0.14));
+  animation: contact-disc-spin 12s linear infinite;
+  will-change: transform;
+}
+
+@keyframes contact-disc-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.contactLinks { position: relative; z-index: 2; display: grid; gap: clamp(24px, 3svh, 38px); min-width: 0; }
 .contactLink { display: flex; align-items: flex-start; gap: 15px; min-width: 0; font-family: var(--font-mono), monospace; }
 .contactLink > svg { flex: 0 0 auto; width: 29px; height: 29px; stroke-width: 2.5; }
 .contactLink span { display: grid; gap: 4px; min-width: 0; }

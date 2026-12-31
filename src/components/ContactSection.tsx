@@ -53,10 +53,8 @@ export default function ContactSection() {
               <div className={styles.contactDisc}>
                 <Image
                   className={styles.contactDiscImage}
-                  src={diskImage.src}
+                  src={diskImage}
                   alt=""
-                  width={1672}
-                  height={941}
                   sizes="(max-width: 700px) 85vw, (max-width: 1100px) 50vw, 38vw"
                 />
               </div>
