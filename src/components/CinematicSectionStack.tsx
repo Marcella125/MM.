@@ -157,7 +157,7 @@ export default function CinematicSectionStack({ children }: { children: ReactNod
       if (cancelled || !window.location.hash) return;
 
       const id = decodeURIComponent(window.location.hash.slice(1));
-      if (!sectionIds.includes(id)) return;
+      if (id !== "experience" && !sectionIds.includes(id)) return;
 
       const target = document.getElementById(id);
       const homepage = document.querySelector<HTMLElement>(".homepage");

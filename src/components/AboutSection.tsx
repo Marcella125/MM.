@@ -182,27 +182,29 @@ export default function AboutSection() {
   });
 
   return (
-    <section className={styles.section} id="about" aria-labelledby="about-heading">
-      <LogoFilters />
-      <div className={styles.intro}>
+    <>
+      <section className={styles.section} id="about" aria-labelledby="about-heading">
         <AboutIntro />
-      </div>
-      <div className={styles.story} ref={storyRef}>
-        <div className={styles.stage}>
+      </section>
+      <section className={styles.section} id="experience" aria-labelledby="experience-heading">
+        <LogoFilters />
+        <header className={styles.experienceHeading}>
+          <SectionLabel>Where I’ve worked</SectionLabel>
+          <h2 className={styles.chapterTitle} id="experience-heading">Experience</h2>
+        </header>
+        <div className={styles.story} ref={storyRef}>
+          <div className={styles.stage}>
+            {chapters.map((chapter, index) => (
+              <ChapterContent key={chapter.company} index={index + 1} progress={progress} active={activeChapter === index + 1} reducedMotion={reducedMotion} />
+            ))}
+          </div>
+        </div>
+        <div className={styles.mobileScroller}>
           {chapters.map((chapter, index) => (
-            <ChapterContent key={chapter.company} index={index + 1} progress={progress} active={activeChapter === index + 1} reducedMotion={reducedMotion} />
+            <MobileChapterCard key={chapter.company} index={index + 1} reducedMotion={reducedMotion} />
           ))}
         </div>
-      </div>
-      <div className={styles.mobileScroller}>
-        <header>
-          <SectionLabel>Where I’ve worked</SectionLabel>
-          <h2 className={styles.chapterTitle}>EXPERIENCE</h2>
-        </header>
-        {chapters.map((chapter, index) => (
-          <MobileChapterCard key={chapter.company} index={index + 1} reducedMotion={reducedMotion} />
-        ))}
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

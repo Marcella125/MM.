@@ -2008,6 +2008,7 @@ button {
   }
 
   .nav-label-window {
+    grid-column: 2 / 5;
     height: 1.08em;
     overflow: hidden;
   }

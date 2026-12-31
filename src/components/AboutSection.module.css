@@ -6,6 +6,12 @@
   scroll-margin-top: var(--header-clearance);
 }
 
+.experienceHeading {
+  width: min(86%, 1420px);
+  margin-inline: auto;
+  padding-block: clamp(24px, 4svh, 48px);
+}
+
 .story {
   position: relative;
   height: 270svh;
@@ -142,7 +148,7 @@
 }
 
 @media (max-width: 700px) {
-  .intro { margin-bottom: 18px; }
+  .experienceHeading { width: auto; padding: 18px; }
   .story { display: none; }
   .mobileScroller {
     display: grid;

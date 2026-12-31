@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
+  BriefcaseBusiness,
   Code2,
   Menu,
   Music,
@@ -21,8 +22,9 @@ import { useSound } from "./SoundProvider";
 const navItems = [
   { label: "HOME", index: "01", href: "#work", Icon: Code2 },
   { label: "ABOUT", index: "02", href: "#about", Icon: Sparkle },
-  { label: "PROJECTS", index: "03", href: "#projects", Icon: Music },
-  { label: "CONTACT", index: "04", href: "#contact", Icon: Send },
+  { label: "EXPERIENCE", index: "03", href: "#experience", Icon: BriefcaseBusiness },
+  { label: "PROJECTS", index: "04", href: "#projects", Icon: Music },
+  { label: "CONTACT", index: "05", href: "#contact", Icon: Send },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
