@@ -18,8 +18,8 @@ export default function Home() {
           <ProjectStrip />
         </div>
         <AboutSection />
-        <SkillsSection />
         <ProjectsSection />
+        <SkillsSection />
         <ContactSection />
       </CinematicSectionStack>
     </main>
