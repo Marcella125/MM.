@@ -1,7 +1,8 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Radio, Smile } from "lucide-react";
+import { Play, Radio, Smile, Square } from "lucide-react";
+import { boostSeconds, useSound } from "./SoundProvider";
 import styles from "./MessageRadio.module.css";
 
 const messages = [
@@ -24,6 +25,48 @@ const storageKey = "mm:last-radio-message";
 export default function MessageRadio() {
   const radio = useRef<HTMLDivElement>(null);
   const [channel, setChannel] = useState<number | null>(null);
+  const { boostEndsAt, startBoost, stopBoost } = useSound();
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [remaining, setRemaining] = useState(boostSeconds);
+  const playing = boostEndsAt !== null;
+
+  async function toggleBoost() {
+    if (playing || loading) {
+      stopBoost();
+      setLoading(false);
+      return;
+    }
+    setRemaining(boostSeconds);
+    setFailed(false);
+    setLoading(true);
+    try {
+      await startBoost();
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (boostEndsAt === null) return;
+    const timer = window.setInterval(() => {
+      setRemaining(Math.max(0, Math.ceil((boostEndsAt - performance.now()) / 1000)));
+    }, 200);
+    return () => window.clearInterval(timer);
+  }, [boostEndsAt]);
+
+  useEffect(() => {
+    function onVisibilityChange() {
+      if (document.hidden) stopBoost();
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      stopBoost();
+    };
+  }, [stopBoost]);
 
   useEffect(() => {
     const device = radio.current;
@@ -63,7 +106,7 @@ export default function MessageRadio() {
   return (
     <section id="radio" className={styles.section} aria-labelledby="radio-heading">
       <h2 id="radio-heading" className={styles.heading}>A little <span>boost.</span></h2>
-      <div className={styles.radio} ref={radio}>
+      <div className={styles.radio} ref={radio} data-playing={playing}>
         <div className={styles.handle} aria-hidden="true" />
         <div className={styles.speaker} aria-hidden="true"><Smile /></div>
         <div className={styles.brand}>
@@ -84,7 +127,17 @@ export default function MessageRadio() {
             <i style={{ left: `${(channel ?? 0) * 100 / (messages.length - 1)}%` }} />
           </div>
         </div>
-        <div className={styles.status} aria-hidden="true"><span>On air</span></div>
+        <div className={styles.status}>
+          <button
+            type="button"
+            onClick={toggleBoost}
+            aria-label={playing || loading ? "Stop boost" : "Play 30-second boost"}
+          >
+            {playing || loading ? <Square aria-hidden="true" /> : <Play aria-hidden="true" />}
+            {loading ? "Loading…" : playing ? "Stop" : failed ? "Retry" : "Play"}
+            <span>0:{String(playing ? remaining : boostSeconds).padStart(2, "0")}</span>
+          </button>
+        </div>
       </div>
     </section>
   );

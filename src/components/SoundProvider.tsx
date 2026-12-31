@@ -8,10 +8,16 @@ const backgroundAudioSrc = assetPath(
 );
 const targetVolume = 0.2;
 const fadeDuration = 450;
+export const boostSeconds = 30;
+
+type Boost = { ownsAudio: boolean; timer?: number; fade?: number };
 
 type SoundContextValue = {
   isSoundOn: boolean;
   toggleSound: () => void;
+  boostEndsAt: number | null;
+  startBoost: () => Promise<void>;
+  stopBoost: () => void;
 };
 
 const SoundContext = createContext<SoundContextValue | null>(null);
@@ -26,6 +32,8 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
   const [isSoundOn, setIsSoundOn] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeFrameRef = useRef<number | null>(null);
+  const [boostEndsAt, setBoostEndsAt] = useState<number | null>(null);
+  const boostRef = useRef<Boost | null>(null);
 
   const cancelFade = useCallback(() => {
     if (fadeFrameRef.current !== null) {
@@ -65,7 +73,51 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     return audio;
   }, []);
 
+  const stopBoost = useCallback(() => {
+    const boost = boostRef.current;
+    if (!boost) return;
+    boostRef.current = null;
+    window.clearTimeout(boost.timer);
+    window.clearTimeout(boost.fade);
+    setBoostEndsAt(null);
+    if (boost.ownsAudio) {
+      cancelFade();
+      audioRef.current?.pause();
+      setIsSoundOn(false);
+    }
+  }, [cancelFade]);
+
+  const startBoost = useCallback(async () => {
+    if (boostRef.current) return;
+    const audio = getAudio();
+    // Borrow ongoing header playback without cutting it off after the boost.
+    const boost: Boost = { ownsAudio: !isSoundOn || audio.paused };
+    boostRef.current = boost;
+    if (boost.ownsAudio) {
+      cancelFade();
+      audio.volume = 0;
+      try {
+        await audio.play();
+      } catch (error) {
+        if (boostRef.current !== boost) return;
+        stopBoost();
+        throw error;
+      }
+      if (boostRef.current !== boost) return;
+      setIsSoundOn(true);
+      fadeVolume(audio, targetVolume);
+      boost.fade = window.setTimeout(() => fadeVolume(audio, 0), boostSeconds * 1000 - fadeDuration);
+    }
+    setBoostEndsAt(performance.now() + boostSeconds * 1000);
+    boost.timer = window.setTimeout(stopBoost, boostSeconds * 1000);
+  }, [cancelFade, fadeVolume, getAudio, isSoundOn, stopBoost]);
+
   const toggleSound = useCallback(async () => {
+    if (boostRef.current) {
+      const { ownsAudio } = boostRef.current;
+      stopBoost();
+      if (ownsAudio) return;
+    }
     const audio = getAudio();
 
     if (isSoundOn) {
@@ -89,12 +141,17 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     } catch {
       setIsSoundOn(false);
     }
-  }, [cancelFade, fadeVolume, getAudio, isSoundOn]);
+  }, [cancelFade, fadeVolume, getAudio, isSoundOn, stopBoost]);
 
   useEffect(() => () => {
+    stopBoost();
     cancelFade();
     audioRef.current?.pause();
-  }, [cancelFade]);
+  }, [cancelFade, stopBoost]);
 
-  return <SoundContext.Provider value={{ isSoundOn, toggleSound }}>{children}</SoundContext.Provider>;
+  return (
+    <SoundContext.Provider value={{ isSoundOn, toggleSound, boostEndsAt, startBoost, stopBoost }}>
+      {children}
+    </SoundContext.Provider>
+  );
 }

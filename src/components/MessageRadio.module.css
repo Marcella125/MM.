@@ -150,29 +150,40 @@
   transform: skew(-14deg);
 }
 
-.status span {
+.status button {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 16px;
   background: var(--heading-navy);
-  border-radius: 8px;
+  color: var(--off-white);
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
 }
 
-.status span::before {
+.status svg { width: 16px; height: 16px; fill: currentColor; color: var(--yellow); }
+.status span { color: var(--yellow); font-variant-numeric: tabular-nums; }
+.status button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.status button:active { transform: translateY(1px); }
+
+.radio[data-playing="true"] .status button::after {
   content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
   background: var(--yellow);
-  box-shadow: 0 0 8px var(--yellow);
+  transform-origin: left;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .meter i { animation: pulse .65s ease-in-out infinite alternate; }
-  .speaker svg { animation: bounce 1.6s ease-in-out infinite; }
-  .rightSpeaker svg { animation-delay: -.8s; }
-  .status span::before { animation: glow 1.6s ease-in-out infinite alternate; }
+  .radio[data-playing="true"] .meter i { animation: pulse .6s ease-in-out 50 alternate; }
+  .radio[data-playing="true"] .speaker svg { animation: bounce 1.5s ease-in-out 20; }
+  .radio[data-playing="true"] .rightSpeaker svg { animation-direction: reverse; }
+  .radio[data-playing="true"] .status button::after { animation: elapsed 30s linear forwards; }
   .scale i { transition: left .65s cubic-bezier(.2,.8,.3,1); }
   .display span { animation: tune .28s ease-out; }
 }
@@ -183,7 +194,7 @@
   28% { transform: scale(.98); }
   38% { transform: scale(1.06) rotate(-4deg); }
 }
-@keyframes glow { to { opacity: .65; box-shadow: 0 0 2px var(--yellow); } }
+@keyframes elapsed { from { transform: scaleX(0); } }
 @keyframes pulse { to { transform: scaleY(.35); } }
 @keyframes tune {
   from { opacity: 0; transform: translateY(4px); }
