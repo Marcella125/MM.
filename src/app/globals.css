@@ -797,7 +797,7 @@ button {
 }
 
 .hero-kicker {
-  margin: 0 0 0 -10px;
+  margin: 0 0 0 -16px;
   color: var(--heading-navy);
   font-family: var(--font-ui), Arial, Helvetica, sans-serif;
   font-size: 16px;
@@ -2109,7 +2109,7 @@ button {
   }
 
   .hero-kicker {
-    margin: 0 0 0 -4px;
+    margin: 0 0 0 -10px;
     font-size: clamp(11px, 1.7svh, 13px);
     line-height: 1.45;
   }
@@ -2199,7 +2199,7 @@ button {
     left: 50%;
     right: auto;
     width: min(76vw, calc(40svh - 42px), 360px);
-    transform: translate(-50%, 1.5cm);
+    transform: translate(-50%, 44px);
   }
 
   .pink-ticket {
@@ -2647,6 +2647,8 @@ button {
   .intro-cluster {
     margin-bottom: 10px;
   }
+
+  .hero-kicker { margin-left: -6px; }
 
   .disk-orbit {
     width: 48px;
