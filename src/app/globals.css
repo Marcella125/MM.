@@ -878,8 +878,10 @@ button {
   box-shadow: 0.08em 0.08em 0 var(--blue);
 }
 
-.hero-title-different:hover {
-  box-shadow: 0.08em 0.08em 0 var(--yellow);
+@media (hover: hover) and (pointer: fine) {
+  .hero-title-different:hover {
+    background-color: var(--sky-blue);
+  }
 }
 
 .hero-description {
